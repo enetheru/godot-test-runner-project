@@ -24,7 +24,7 @@ Open work. A finished item leaves this file.
 	- [x] The ResultCard title dissapears after it is expanded to a certain width, depends on the inner text
 	- [ ] New concept RunCard, A ResultsCard holds multiple RunCards
 	- [ ] Add new run results to the same test case ResultsCard as a RunCard
-	- [ ] text areas in ResultsCard and RunCard should not be scrollable, or clipped
+	- [x] text areas in ResultsCard and RunCard should not be scrollable, or clipped
 - RunCard
 	- [ ] Add a timeduration for the run
 	- [ ] inside each run result, show a  re-run button
