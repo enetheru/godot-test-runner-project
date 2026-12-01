@@ -49,4 +49,4 @@ Open work. A finished item leaves this file.
 	- [ ] I can create empty cases that await indefinitely in each of the main control flow functions to prove the path.
 - [ ] I notice that there are two calls to collect_test_tree, one for the service and one for the main ui, i wonder why the main ui doesnt use the service, 
 - [ ] I get weirdness when clicking on scripts sometimes, i think i broke how the script opens in the editor.
-- [ ] Wow my `{gdscript} Strategy` is broken, even a simple case is stuck in pending, 
+- [ ] When I click on a single runner button to run a test, I see a function call to `_walk_rows` there are a few things in that function that I don't like.

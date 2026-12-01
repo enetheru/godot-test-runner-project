@@ -4,6 +4,7 @@ extends RefCounted
 ## The caller stays a passing case.
 
 const CaseSession = preload("uid://blrcpfnrs606p")
+const StrategySession = preload("uid://yfn2jm4gvf36")
 
 
 static func run( outer:CaseSession, body:TR_Case ) -> int:
@@ -16,7 +17,7 @@ static func run( outer:CaseSession, body:TR_Case ) -> int:
 	else:
 		inner.attach_loop()
 
-	var turn := TR_StrategySession.Turn.new()
+	var turn := StrategySession.Turn.new()
 	turn.host = outer.host
 	turn.tree = outer.tree
 	turn.add_body( inner, body )
