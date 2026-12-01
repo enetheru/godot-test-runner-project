@@ -3,6 +3,9 @@ extends TR_Case
 
 ## Every comparison helper agrees, and a true check leaves the code at pass.
 
+func _title() -> String:
+		return ""
+
 
 func _description() -> String:
 	return "Every comparison helper agrees, and a true check leaves the code at pass."
@@ -19,9 +22,9 @@ func _run_test() -> int:
 	session.TEST_FALSE( 0, "false" )
 	var less:int = session.TEST_OP_RET( 1, OP_LESS, 2, "less" )
 	session.TEST_OP( 1, OP_LESS, 2, "less" )
-	session.check( eq == TR_CaseSession.TEST_OK, "eq" )
-	session.check( approx == TR_CaseSession.TEST_OK, "approx" )
-	session.check( truth == TR_CaseSession.TEST_OK, "true" )
-	session.check( falsehood == TR_CaseSession.TEST_OK, "false" )
-	session.check( less == TR_CaseSession.TEST_OK, "less" )
+	session.check( eq == session.TEST_OK, "eq" )
+	session.check( approx == session.TEST_OK, "approx" )
+	session.check( truth == session.TEST_OK, "true" )
+	session.check( falsehood == session.TEST_OK, "false" )
+	session.check( less == session.TEST_OK, "less" )
 	return session.runcode

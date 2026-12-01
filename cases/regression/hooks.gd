@@ -8,7 +8,7 @@ extends TR_Case
 
 class Probe extends TR_Hook:
 	var saw_pre: bool = false
-	var sink: TR_CaseSession
+	var sink: CaseSession
 
 
 	func _pre() -> Error:
@@ -32,6 +32,10 @@ func                        ________OVERRIDES________              ()->void:pass
 
 static func _static_init() -> void:
 	config.budget_s = 9.0
+
+
+func _title() -> String:
+		return ""
 
 
 func _description() -> String:

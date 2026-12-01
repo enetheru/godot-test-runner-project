@@ -11,10 +11,14 @@ extends TR_Case
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
 
+func _title() -> String:
+		return ""
+
+
 func _description() -> String:
 	return "Every check passes. The body returns fail. The host reports fail."
 
 
 func _run_test() -> int:
 	session.check( true, "body" )
-	return TR_CaseSession.TEST_FAILED
+	return session.TEST_FAILED

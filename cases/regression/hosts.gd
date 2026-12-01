@@ -11,8 +11,14 @@ const Drive = preload( "drive.gd" )
 class EditorBody extends TR_Case:
 	const EDITOR_ONLY: bool = true
 
+	func _title() -> String:
+		return ""
+
+	func _description() -> String:
+		return ""
+
 	func _run_test() -> int:
-		session.check( session.host == TR_CaseSession.Host.EDITOR, "host" )
+		session.check( session.host == session.Host.EDITOR, "host" )
 		session.check( session.hint, "hint" )
 		return session.runcode
 
@@ -20,9 +26,19 @@ class EditorBody extends TR_Case:
 class MainBody extends TR_Case:
 	const NEEDS_MAIN_SCENE: bool = true
 
+	func _title() -> String:
+		return ""
+
+	func _description() -> String:
+		return ""
+
 	func _run_test() -> int:
 		session.check( session.main_scene_started, "main scene" )
 		return session.runcode
+
+
+func _title() -> String:
+		return ""
 
 
 func _description() -> String:
@@ -31,7 +47,7 @@ func _description() -> String:
 
 func _run_test() -> int:
 	var editor_word:Status = Status.REFUSED
-	if session.hint and session.host == TR_CaseSession.Host.EDITOR:
+	if session.hint and session.host == session.Host.EDITOR:
 		editor_word = Status.PASS
 
 	var main_word:Status = Status.REFUSED

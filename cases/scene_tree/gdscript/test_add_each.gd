@@ -30,6 +30,10 @@ var _nodes: Array[Node] = []
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
 
+func _title() -> String:
+		return ""
+
+
 func _description() -> String:
 	return "Setup builds detached nodes. The body adds each one to the scene root."
 

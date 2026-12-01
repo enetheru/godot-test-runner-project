@@ -1,5 +1,5 @@
 @tool
-extends TR_StrategyScript
+extends TR_Strategy
 
 ## One row. Each cell is its own case and its own case session.
 ## The resource trims which pairs are asked for.
@@ -81,6 +81,13 @@ class Plant extends TR_Case:
 	var trigger:String = ""
 
 
+	func _title() -> String:
+		return ""
+
+	func _description() -> String:
+		return ""
+
+
 	func _configure() -> void:
 		if place != "pre" and place != "post":
 			return
@@ -103,23 +110,23 @@ class Plant extends TR_Case:
 				session.check( false, "body ran" )
 				return session.runcode
 
-			return TR_CaseSession.TEST_OK
+			return session.TEST_OK
 
 		if trigger == "retcode":
 			session.check( true, "body" )
-			return TR_CaseSession.TEST_FAILED
+			return session.TEST_FAILED
 
 		if trigger == "runcode_check":
 			session.check( 1 + 1 == 2, "arithmetic" )
 			session.check( 1 == 2, "one equals two" )
 			session.check( true, "later check" )
-			return TR_CaseSession.TEST_OK
+			return session.TEST_OK
 
 		if trigger == "runcode_manual":
-			session.runcode = TR_CaseSession.TEST_FAILED
-			return TR_CaseSession.TEST_OK
+			session.runcode = session.TEST_FAILED
+			return session.TEST_OK
 
-		return TR_CaseSession.TEST_OK
+		return session.TEST_OK
 
 
 	func _cleanup() -> Error:

@@ -10,6 +10,10 @@ extends TR_Case
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
 
+func _title() -> String:
+		return ""
+
+
 func _description() -> String:
 	return "AudioServer is registered on the engine."
 

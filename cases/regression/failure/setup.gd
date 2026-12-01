@@ -11,6 +11,10 @@ extends TR_Case
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
 
+func _title() -> String:
+		return ""
+
+
 func _description() -> String:
 	return "Setup returns an error and acquires nothing. The host reports setup failed. The body does not run."
 

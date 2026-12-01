@@ -23,7 +23,7 @@ func _run_test() -> int:
 	_create_physics()
 	_create_ignore_time_scale()
 	_listen()
-	return TR_CaseSession.TEST_OK
+	return session.TEST_OK
 
 
 func _cleanup() -> Error:

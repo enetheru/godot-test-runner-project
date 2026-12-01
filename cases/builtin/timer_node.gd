@@ -41,7 +41,7 @@ func _run_test() -> int:
 	_listen()
 	_drop_listen()
 	_autostart()
-	return TR_CaseSession.TEST_OK
+	return session.TEST_OK
 
 
 func _cleanup() -> Error:

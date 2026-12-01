@@ -3,9 +3,11 @@ extends RefCounted
 ## Runs a planted body on its own session and returns that session's status.
 ## The caller stays a passing case.
 
+const CaseSession = preload("uid://blrcpfnrs606p")
 
-static func run( outer:TR_CaseSession, body:TR_Case ) -> int:
-	var inner := TR_CaseSession.new()
+
+static func run( outer:CaseSession, body:TR_Case ) -> int:
+	var inner := CaseSession.new()
 	inner.host = outer.host
 	inner.case_path = outer.case_path
 	inner.load_listed_hooks = false

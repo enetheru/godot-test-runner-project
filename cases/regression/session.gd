@@ -11,6 +11,12 @@ const Drive = preload( "drive.gd" )
 class Plant extends TR_Case:
 	var body_ran: bool = false
 
+	func _title() -> String:
+		return ""
+
+	func _description() -> String:
+		return ""
+
 
 class SetupFault extends Plant:
 	func _setup() -> Error:
@@ -18,12 +24,12 @@ class SetupFault extends Plant:
 
 	func _run_test() -> int:
 		body_ran = true
-		return TR_CaseSession.TEST_OK
+		return session.TEST_OK
 
 
 class CleanupFault extends Plant:
 	func _run_test() -> int:
-		return TR_CaseSession.TEST_OK
+		return session.TEST_OK
 
 	func _cleanup() -> Error:
 		return FAILED
@@ -43,7 +49,7 @@ class PreFault extends Plant:
 
 	func _run_test() -> int:
 		body_ran = true
-		return TR_CaseSession.TEST_OK
+		return session.TEST_OK
 
 
 class PostGate extends TR_Hook:
@@ -59,22 +65,29 @@ class PostFault extends Plant:
 		session.hooks.append( PostGate.new() )
 
 	func _run_test() -> int:
-		return TR_CaseSession.TEST_OK
+		return session.TEST_OK
 
 
 class ReturnFault extends Plant:
 	func _run_test() -> int:
 		session.check( true, "body" )
-		return TR_CaseSession.TEST_FAILED
+		return session.TEST_FAILED
 
 
 class CheckFault extends Plant:
 	func _run_test() -> int:
 		session.check( 1 == 2, "one equals two" )
-		return TR_CaseSession.TEST_OK
+		return session.TEST_OK
+
+
 
 static func _static_init() -> void:
 	config.budget_s = 3.0
+
+
+func _title() -> String:
+		return ""
+
 
 func _description() -> String:
 	return "Configure can replace the budget. A planted fault reports its own status, and the body of a failed setup or pre does not run."

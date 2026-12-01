@@ -30,6 +30,10 @@ var _root: Node
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
 
+func _title() -> String:
+		return ""
+
+
 func _description() -> String:
 	return "Setup builds a detached tree. The body adds that tree's root."
 

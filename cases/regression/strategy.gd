@@ -1,13 +1,20 @@
 @tool
-extends TR_StrategyScript
+extends TR_Strategy
 
 ## The schedule accepts a planted failure, ignores a skip, and keeps a case file's status.
 
 
 class ReturnFail extends TR_Case:
+
+	func _title() -> String:
+		return ""
+
+	func _description() -> String:
+		return ""
+
 	func _run_test() -> int:
 		session.check( true, "body" )
-		return TR_CaseSession.TEST_FAILED
+		return session.TEST_FAILED
 
 
 class Gate extends TR_Hook:
@@ -20,13 +27,20 @@ class Gate extends TR_Hook:
 
 
 class PreFail extends TR_Case:
+
+	func _title() -> String:
+		return ""
+
+	func _description() -> String:
+		return ""
+
 	func _configure() -> void:
 		session.hooks.append( Gate.new() )
 
 
 	func _run_test() -> int:
 		session.check( false, "body ran" )
-		return TR_CaseSession.TEST_OK
+		return session.TEST_OK
 
 
 func _title() -> String:

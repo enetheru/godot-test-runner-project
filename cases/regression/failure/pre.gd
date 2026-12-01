@@ -19,6 +19,10 @@ class Gate extends TR_Hook:
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
 
+func _title() -> String:
+		return ""
+
+
 func _description() -> String:
 	return "Pre returns an error. The host reports fail and skips the body."
 

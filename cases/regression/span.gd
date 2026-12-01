@@ -10,6 +10,12 @@ const Drive = preload( "drive.gd" )
 class Frame extends TR_Case:
 	const NEEDS_TREE: bool = true
 
+	func _title() -> String:
+		return ""
+
+	func _description() -> String:
+		return ""
+
 	func _run_test() -> int:
 		await session.tree.process_frame
 		session.check( true, "frame" )
@@ -20,6 +26,12 @@ class Owned extends TR_Case:
 	const NEEDS_TREE: bool = true
 
 	var node: Node
+
+	func _title() -> String:
+		return ""
+
+	func _description() -> String:
+		return ""
 
 	func _setup() -> Error:
 		node = Node.new()
@@ -42,16 +54,26 @@ class Owned extends TR_Case:
 class Budget extends TR_Case:
 	const NEEDS_TREE: bool = true
 
+	func _title() -> String:
+		return ""
+
+	func _description() -> String:
+		return ""
+
 	static func _static_init() -> void:
 		config.budget_s = 0.25
 
 	func _run_test() -> int:
 		await session.tree.create_timer( 0.75 ).timeout
-		return TR_CaseSession.TEST_OK
+		return session.TEST_OK
 
 
 static func _static_init() -> void:
 	config.budget_s = 20.0
+
+
+func _title() -> String:
+		return ""
 
 
 func _description() -> String:

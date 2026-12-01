@@ -12,4 +12,4 @@ func _description() -> String:
 
 
 func _run_test() -> int:
-	return TR_CaseSession.TEST_OK
+	return session.TEST_OK

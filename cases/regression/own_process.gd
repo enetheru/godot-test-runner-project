@@ -7,6 +7,10 @@ extends TR_Case
 const OWN_PROCESS:bool = true
 
 
+func _title() -> String:
+		return ""
+
+
 func _description() -> String:
 	return "This case asks the launcher for its own executable."
 

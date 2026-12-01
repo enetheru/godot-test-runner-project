@@ -3,6 +3,9 @@ extends TR_Case
 
 ## Neighbouring cases share a launch. OWN_PROCESS is alone. A folder stays with the neighbours.
 
+func _title() -> String:
+		return ""
+
 
 func _description() -> String:
 	return "Neighbouring cases share a launch. OWN_PROCESS is alone. A folder stays with the neighbours."
@@ -14,7 +17,7 @@ func _run_test() -> int:
 	var folder:String = "res://cases/regression"
 	var paths:PackedStringArray = PackedStringArray( [ share, own, share, folder ] )
 
-	var batches:Array[PackedStringArray] = TR_CaseSession.launch_batches( paths )
+	var batches:Array[PackedStringArray] = CaseSession.launch_batches( paths )
 	session.check( batches.size() == 3, "three launches" )
 	if batches.size() == 3:
 		session.check( batches[ 0 ].size() == 1 and batches[ 0 ][ 0 ] == share, "leading share" )
@@ -24,7 +27,7 @@ func _run_test() -> int:
 			session.check( batches[ 2 ][ 0 ] == share, "second share" )
 			session.check( batches[ 2 ][ 1 ] == folder, "folder" )
 
-	session.check( TR_CaseSession.owns_process( own ), "own flag" )
-	session.check( not TR_CaseSession.owns_process( share ), "share flag" )
-	session.check( not TR_CaseSession.owns_process( folder ), "folder flag" )
+	session.check( CaseSession.owns_process( own ), "own flag" )
+	session.check( not CaseSession.owns_process( share ), "share flag" )
+	session.check( not CaseSession.owns_process( folder ), "folder flag" )
 	return session.runcode
