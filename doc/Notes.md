@@ -47,8 +47,11 @@ Open work. A finished item leaves this file.
 	- [ ] Rename `session.tree` to `session.scene_tree` so its super clear
 - Testing cancellation and timeout
 	- [ ] I can create empty cases that await indefinitely in each of the main control flow functions to prove the path.
-- [ ] I notice that there are two calls to collect_test_tree, one for the service and one for the main ui, i wonder why the main ui doesnt use the service, 
 - [ ] I get weirdness when clicking on scripts sometimes, I think I broke how the script opens in the editor.
 - [ ] When I click on a single runner button to run a test, I see a function call to `_walk_rows` there are a few things in that function that I don't like.
 - [ ] EditorMenu `{gdscript} var editor_runner:Callable` which I don't like because it's always being tested for validity, why cant it always be valid?
-- [ ] Filter box should be moved into the `{gdscript} TestTree` scene
+- [x] Filter box should be moved into the `{gdscript} TestTree` scene
+## 2026-12-03
+- [ ] if tracy isn't disconnected during the wait window, then we should continue anyway.
+- [ ] I want to split the status into two lists, one for the run state: stopped, running, paused,  and one for the stopped state: pending, failed, succeeded, timed out, etc.
+- [ ] I want to have hooks be able to interject at key points, not just at pre and post.
