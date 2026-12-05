@@ -13,9 +13,9 @@ Open work. A finished item leaves this file.
 - [ ] when running in play mode, show an interface similar to that of the editor dock UI, styled similar to the benchmark suite.
 - `{gdscript} TestTree`
 	- [ ] instead of re-running a test case when the runner button for a test case is clicked again( ie it has already has a results card), scroll to the test card and highlight it
-	- [ ] The Result list should highlight test cards that are selected (blue?)
-	- [ ] The Result list should highlight test card that is active a separate colour (orange?)
-	- [ ] we need the concept of a selection, and the active row so that we can scroll to the active 
+	- [x] The Result list should highlight test cards that are selected (blue?)
+	- [x] The Result list should highlight test card that is active a separate colour (orange?)
+	- [x] we need the concept of a selection, and the active row so that we can scroll to the active 
 - `{gdscript} ResultList`
 	- [ ] Add buttons to toggle visibility of result card by `{gdscript} PASS`, `{gdscript} FAIL`, `{gdscript} WARNING`
 	- [ ] Add a button to change sort order of `ResultsCards` from time forwards/reverse to tree-order
