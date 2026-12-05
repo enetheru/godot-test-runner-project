@@ -13,9 +13,6 @@ Open work. A finished item leaves this file.
 - [ ] when running in play mode, show an interface similar to that of the editor dock UI, styled similar to the benchmark suite.
 - `{gdscript} TestTree`
 	- [ ] instead of re-running a test case when the runner button for a test case is clicked again( ie it has already has a results card), scroll to the test card and highlight it
-	- [x] The Result list should highlight test cards that are selected (blue?)
-	- [x] The Result list should highlight test card that is active a separate colour (orange?)
-	- [x] we need the concept of a selection, and the active row so that we can scroll to the active 
 - `{gdscript} ResultList`
 	- [ ] Add buttons to toggle visibility of result card by `{gdscript} PASS`, `{gdscript} FAIL`, `{gdscript} WARNING`
 	- [ ] Add a button to change sort order of `ResultsCards` from time forwards/reverse to tree-order
@@ -50,7 +47,6 @@ Open work. A finished item leaves this file.
 - [ ] I get weirdness when clicking on scripts sometimes, I think I broke how the script opens in the editor.
 - [ ] When I click on a single runner button to run a test, I see a function call to `_walk_rows` there are a few things in that function that I don't like.
 - [ ] EditorMenu `{gdscript} var editor_runner:Callable` which I don't like because it's always being tested for validity, why cant it always be valid?
-- [x] Filter box should be moved into the `{gdscript} TestTree` scene
 ## 2026-12-03
 - [ ] if tracy isn't disconnected during the wait window, then we should continue anyway.
 - [ ] I want to split the status into two lists, one for the run state: stopped, running, paused,  and one for the stopped state: pending, failed, succeeded, timed out, etc.
