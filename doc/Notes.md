@@ -12,17 +12,11 @@ Open work. A finished item leaves this file.
 ## 2026-11-28
 - [ ] when running in play mode, show an interface similar to that of the editor dock UI, styled similar to the benchmark suite.
 - `{gdscript} TestTree`
-	- [ ] instead of re-running a test case when the runner button for a test case is clicked again( ie it has already has a results card), scroll to the test card and highlight it
+	- [ ] instead of re-running a test case when the runner button for a test case is clicked again( ie it has already has a results card), scroll to the result card and highlight it
 - `{gdscript} ResultList`
 	- [ ] Add buttons to toggle visibility of result card by `{gdscript} PASS`, `{gdscript} FAIL`, `{gdscript} WARNING`
-	- [ ] Add a button to change sort order of `ResultsCards` from time forwards/reverse to tree-order
-- `{gdscript} ResultsCard`
-	- [ ] New concept `RunCard`, A `{gdscript} ResultsCard` holds multiple `RunCards`
-	- [ ] Add new run results to the same test case `{gdscript} ResultsCard` as a `RunCard`
 - `{gdscript} RunCard`
 	- [ ] Add a time  duration for the run
-	- [ ] inside each run result, show a  re-run button
-	- [ ] The open trace button added by the `{gdscript} TracyCapture` hook can be moved to the `RunCard`
 ## 2026-11-29
 - `{gdscript} TestTree`
 	- [ ] The status does not show `{gdscript} CANCELLED` as a result, I think it probably doesn't show `{gdscript} TIMEOUT` either.
