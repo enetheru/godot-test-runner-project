@@ -17,7 +17,7 @@ class Frame extends TR_Case:
 		return ""
 
 	func _run_test() -> int:
-		await session.tree.process_frame
+		await session.scene_tree.process_frame
 		session.check( true, "frame" )
 		return session.runcode
 
@@ -36,12 +36,12 @@ class Owned extends TR_Case:
 	func _setup() -> Error:
 		node = Node.new()
 		node.name = "regression_span"
-		session.tree.root.add_child( node )
+		session.scene_tree.root.add_child( node )
 		return OK
 
 	func _run_test() -> int:
 		session.check( is_instance_valid( node ), "node" )
-		session.check( node.get_parent() == session.tree.root, "root" )
+		session.check( node.get_parent() == session.scene_tree.root, "root" )
 		return session.runcode
 
 	func _cleanup() -> Error:
@@ -64,7 +64,7 @@ class Budget extends TR_Case:
 		config.budget_s = 0.25
 
 	func _run_test() -> int:
-		await session.tree.create_timer( 0.75 ).timeout
+		await session.scene_tree.create_timer( 0.75 ).timeout
 		return session.TEST_OK
 
 
@@ -84,7 +84,7 @@ func _run_test() -> int:
 	var frame_word:Status = Status.REFUSED
 	var owned_word:Status = Status.REFUSED
 	var budget_word:Status = Status.REFUSED
-	if session.tree != null:
+	if session.scene_tree != null:
 		frame_word = Status.PASS
 		owned_word = Status.PASS
 		budget_word = Status.TIMEOUT

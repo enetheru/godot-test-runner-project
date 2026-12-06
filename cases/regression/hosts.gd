@@ -51,7 +51,7 @@ func _run_test() -> int:
 		editor_word = Status.PASS
 
 	var main_word:Status = Status.REFUSED
-	if session.tree != null and session.main_scene_started:
+	if session.scene_tree != null and session.main_scene_started:
 		main_word = Status.PASS
 
 	await _watch( EditorBody.new(), editor_word )

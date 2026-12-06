@@ -20,7 +20,7 @@ func _setup() -> Error:
 	_timer = Timer.new()
 	_timer.one_shot = true
 	_timer.wait_time = 5.0
-	session.tree.root.add_child( _timer )
+	session.scene_tree.root.add_child( _timer )
 	return OK
 
 

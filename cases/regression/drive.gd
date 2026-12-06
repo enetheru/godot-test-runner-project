@@ -12,14 +12,14 @@ static func run( outer:CaseSession, body:TR_Case ) -> int:
 	inner.host = outer.host
 	inner.case_path = outer.case_path
 	inner.load_listed_hooks = false
-	if outer.tree != null:
-		inner.attach_tree( outer.tree )
+	if outer.scene_tree != null:
+		inner.attach_tree( outer.scene_tree )
 	else:
 		inner.attach_loop()
 
 	var turn := StrategySession.Turn.new()
 	turn.host = outer.host
-	turn.tree = outer.tree
+	turn.tree = outer.scene_tree
 	turn.add_body( inner, body )
 	turn.arm()
 	await turn.idle

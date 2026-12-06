@@ -38,13 +38,13 @@ func _setup() -> Error:
 
 
 func _run_test() -> int:
-	_work.run( session.tree.root )
+	_work.run( session.scene_tree.root )
 
 	session.TEST_EQ( _COUNT, _work.get_built_count(), "built count" )
 	session.TEST_TRUE( _work.is_first_inside_tree(), "first entered" )
-	session.TEST_EQ( session.tree.root, _work.get_first_parent(), "first parent" )
+	session.TEST_EQ( session.scene_tree.root, _work.get_first_parent(), "first parent" )
 	session.TEST_TRUE( _work.is_last_inside_tree(), "last entered" )
-	session.TEST_EQ( session.tree.root, _work.get_last_parent(), "last parent" )
+	session.TEST_EQ( session.scene_tree.root, _work.get_last_parent(), "last parent" )
 	return session.runcode
 
 

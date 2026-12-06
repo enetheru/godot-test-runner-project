@@ -50,7 +50,7 @@ func _setup() -> Error:
 
 
 func _run_test() -> int:
-	var scene_root: Node = session.tree.root
+	var scene_root: Node = session.scene_tree.root
 	scene_root.add_child( _root )
 
 	session.TEST_TRUE( _root.is_inside_tree(), "root entered" )

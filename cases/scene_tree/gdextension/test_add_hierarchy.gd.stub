@@ -38,10 +38,10 @@ func _setup() -> Error:
 
 
 func _run_test() -> int:
-	_work.run( session.tree.root )
+	_work.run( session.scene_tree.root )
 
 	session.TEST_TRUE( _work.is_root_inside_tree(), "root entered" )
-	session.TEST_EQ( session.tree.root, _work.get_root_parent(), "root parent" )
+	session.TEST_EQ( session.scene_tree.root, _work.get_root_parent(), "root parent" )
 	session.TEST_EQ( _COUNT - 1, _work.get_child_count(), "children stayed attached" )
 	session.TEST_TRUE( _work.is_first_child_inside_tree(), "child entered with the root" )
 	return session.runcode

@@ -48,7 +48,7 @@ func _setup() -> Error:
 
 
 func _run_test() -> int:
-	var root: Node = session.tree.root
+	var root: Node = session.scene_tree.root
 	for node: Node in _nodes:
 		root.add_child( node )
 

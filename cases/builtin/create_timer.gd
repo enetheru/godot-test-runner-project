@@ -38,7 +38,7 @@ func _cleanup() -> Error:
 
 func _create_default() -> void:
 	# process_always defaults to on.
-	_keep( session.tree.create_timer( 1.0 ) )
+	_keep( session.scene_tree.create_timer( 1.0 ) )
 
 
 func _read_time_left() -> void:
@@ -46,15 +46,15 @@ func _read_time_left() -> void:
 
 
 func _create_while_paused() -> void:
-	_keep( session.tree.create_timer( 1.0, false ) )
+	_keep( session.scene_tree.create_timer( 1.0, false ) )
 
 
 func _create_physics() -> void:
-	_keep( session.tree.create_timer( 1.0, false, true, false ) )
+	_keep( session.scene_tree.create_timer( 1.0, false, true, false ) )
 
 
 func _create_ignore_time_scale() -> void:
-	_keep( session.tree.create_timer( 1.0, false, false, true ) )
+	_keep( session.scene_tree.create_timer( 1.0, false, false, true ) )
 
 
 func _listen() -> void:
