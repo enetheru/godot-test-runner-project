@@ -40,16 +40,19 @@ The old `TestBase` runner is gone. A case does not extend `EditorScript`, `Node`
 
 ## Traits
 
-The session reads these before the body and refuses a case the process cannot host.
+The session calls `features` on the case script before the body and refuses a case the process cannot host. The function returns bits from `TR_Case.Flags`. A subclass replaces the whole mask. No override means every host can run the case.
+
+**NEEDS_TREE**
+  The case uses a node, `process_frame`, or another signal only a scene tree emits. The script host skips it. The editor and every play flavour can run it.
 
 **EDITOR_ONLY**
   The case calls `EditorInterface` or another editor singleton. Play and the script host skip it.
 
-**NEEDS_MAIN_SCENE**
-  The case assumes the project main scene ran. The editor play flavour skips it when the started scene is not that one. The script host skips it.
+**PLAY_ONLY**
+  The case runs on a game scene tree. The editor and the script host skip it.
 
-**NEEDS_TREE**
-  The case uses a node, `process_frame`, or another signal only a scene tree emits. The script host skips it. The editor and every play flavour can run it.
+**NEEDS_MAIN_SCENE**
+  The case assumes the project main scene is the current scene. Any other scene, and the script host, skip it.
 
 ## Launch
 
@@ -59,7 +62,7 @@ Right-click Run is that same call. The item is added when the selected path is a
 
 Play starts the player scene. That scene attaches the tree clock to the game root and runs what it was given. The editor binary reaches the scene through a normal play launch. `template_debug` and `template_release` reach it through the pack.
 
-The script host points `-s` at the runner's main loop. That loop attaches the loop clock and runs what it was given. A case marked `NEEDS_TREE` is refused before the body. A case that only checks values can run.
+The script host points `-s` at the runner's main loop. That loop attaches the loop clock and runs what it was given. A case whose mask includes `NEEDS_TREE` is refused before the body. A case that only checks values can run.
 
 Play and the script host run the paths they are given in one executable. Each path still gets its own session. That session loads its own hooks, runs pre, then setup, the body, and cleanup, then post.
 

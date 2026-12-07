@@ -8,7 +8,9 @@ const Drive = preload( "drive.gd" )
 
 
 class Frame extends TR_Case:
-	const NEEDS_TREE: bool = true
+	## The body awaits one process frame.
+	static func features() -> int:
+		return Flags.NEEDS_TREE
 
 	func _title() -> String:
 		return ""
@@ -23,7 +25,9 @@ class Frame extends TR_Case:
 
 
 class Owned extends TR_Case:
-	const NEEDS_TREE: bool = true
+	## Setup parents a node on the scene tree.
+	static func features() -> int:
+		return Flags.NEEDS_TREE
 
 	var node: Node
 
@@ -52,7 +56,9 @@ class Owned extends TR_Case:
 
 
 class Budget extends TR_Case:
-	const NEEDS_TREE: bool = true
+	## The body waits on a scene-tree timer.
+	static func features() -> int:
+		return Flags.NEEDS_TREE
 
 	func _title() -> String:
 		return ""

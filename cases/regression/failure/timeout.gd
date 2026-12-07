@@ -4,15 +4,17 @@ extends TR_Case
 ## The budget is shorter than the wait.
 ## The host reports timeout. The script host refuses this before the body.
 
-const NEEDS_TREE: bool = true
-
-
 #      ██████  ██    ██ ███████ ██████  ██████  ██ ██████  ███████ ███████     #
 #     ██    ██ ██    ██ ██      ██   ██ ██   ██ ██ ██   ██ ██      ██          #
 #     ██    ██ ██    ██ █████   ██████  ██████  ██ ██   ██ █████   ███████     #
 #     ██    ██  ██  ██  ██      ██   ██ ██   ██ ██ ██   ██ ██           ██     #
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
+
+## The body waits on a scene-tree timer.
+static func features() -> int:
+	return Flags.NEEDS_TREE
+
 
 static func _static_init() -> void:
 	config.budget_s = 0.25

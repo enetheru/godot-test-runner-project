@@ -3,7 +3,9 @@ extends TR_Case
 
 ## SceneTree.create_timer flags. Cleanup clears every timer the body made.
 
-const NEEDS_TREE: bool = true
+## The body creates scene-tree timers.
+static func features() -> int:
+	return Flags.NEEDS_TREE
 
 var _timers: Array[SceneTreeTimer] = []
 

@@ -3,7 +3,9 @@ extends TR_Case
 
 ## One Timer node. Setup adds it. The body walks its controls. Cleanup frees it.
 
-const NEEDS_TREE: bool = true
+## Setup parents a Timer on the scene tree.
+static func features() -> int:
+	return Flags.NEEDS_TREE
 
 var _timer: Timer
 

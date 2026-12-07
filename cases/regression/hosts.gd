@@ -9,7 +9,9 @@ const Drive = preload( "drive.gd" )
 
 
 class EditorBody extends TR_Case:
-	const EDITOR_ONLY: bool = true
+	## The body checks that this process is the editor.
+	static func features() -> int:
+		return Flags.EDITOR_ONLY
 
 	func _title() -> String:
 		return ""
@@ -24,7 +26,9 @@ class EditorBody extends TR_Case:
 
 
 class MainBody extends TR_Case:
-	const NEEDS_MAIN_SCENE: bool = true
+	## The body checks that the project main scene is current.
+	static func features() -> int:
+		return Flags.NEEDS_MAIN_SCENE
 
 	func _title() -> String:
 		return ""
