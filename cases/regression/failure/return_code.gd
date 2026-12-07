@@ -21,4 +21,4 @@ func _description() -> String:
 
 func _run_test() -> int:
 	session.check( true, "body" )
-	return session.TEST_FAILED
+	return FAILED

@@ -20,7 +20,7 @@ func _description() -> String:
 
 
 func _run_test() -> int:
-	return session.TEST_OK
+	return OK
 
 
 func _cleanup() -> Error:

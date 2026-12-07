@@ -30,4 +30,4 @@ func _description() -> String:
 
 func _run_test() -> int:
 	await session.scene_tree.create_timer( 0.75 ).timeout
-	return session.TEST_OK
+	return OK

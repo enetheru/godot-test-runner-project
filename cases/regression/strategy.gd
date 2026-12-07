@@ -14,7 +14,7 @@ class ReturnFail extends TR_Case:
 
 	func _run_test() -> int:
 		session.check( true, "body" )
-		return session.TEST_FAILED
+		return FAILED
 
 
 class Gate extends TR_Hook:
@@ -40,7 +40,7 @@ class PreFail extends TR_Case:
 
 	func _run_test() -> int:
 		session.check( false, "body ran" )
-		return session.TEST_OK
+		return OK
 
 
 func _title() -> String:

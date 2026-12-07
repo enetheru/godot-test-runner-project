@@ -110,23 +110,23 @@ class Plant extends TR_Case:
 				session.check( false, "body ran" )
 				return session.runcode
 
-			return session.TEST_OK
+			return OK
 
 		if trigger == "retcode":
 			session.check( true, "body" )
-			return session.TEST_FAILED
+			return FAILED
 
 		if trigger == "runcode_check":
 			session.check( 1 + 1 == 2, "arithmetic" )
 			session.check( 1 == 2, "one equals two" )
 			session.check( true, "later check" )
-			return session.TEST_OK
+			return OK
 
 		if trigger == "runcode_manual":
-			session.runcode = session.TEST_FAILED
-			return session.TEST_OK
+			session.runcode = FAILED
+			return OK
 
-		return session.TEST_OK
+		return OK
 
 
 	func _cleanup() -> Error:

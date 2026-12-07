@@ -25,7 +25,7 @@ func _run_test() -> int:
 	_create_physics()
 	_create_ignore_time_scale()
 	_listen()
-	return session.TEST_OK
+	return OK
 
 
 func _cleanup() -> Error:

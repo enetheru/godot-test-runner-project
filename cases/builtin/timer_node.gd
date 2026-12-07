@@ -43,7 +43,7 @@ func _run_test() -> int:
 	_listen()
 	_drop_listen()
 	_autostart()
-	return session.TEST_OK
+	return OK
 
 
 func _cleanup() -> Error:

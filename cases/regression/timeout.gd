@@ -5,7 +5,7 @@ extends TR_Strategy
 
 
 class SetupTimeout extends TR_Case:
-	#signal never_emitted
+	signal never_emitted
 
 	func _title() -> String:
 		return ""
@@ -14,11 +14,11 @@ class SetupTimeout extends TR_Case:
 		return ""
 
 	func _setup() -> int:
-		#await never_emitted
+		await never_emitted
 		return OK
 
 	func _run_test() -> int:
-		return session.TEST_OK
+		return OK
 
 
 class RunTimeout extends TR_Case:
@@ -32,7 +32,7 @@ class RunTimeout extends TR_Case:
 
 	func _run_test() -> int:
 		#await never_emitted
-		return session.TEST_OK
+		return OK
 
 
 
@@ -46,7 +46,7 @@ class CleanupTimeout extends TR_Case:
 		return ""
 
 	func _run_test() -> int:
-		return session.TEST_OK
+		return OK
 
 	func _cleanup() -> int:
 		#await never_emitted

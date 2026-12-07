@@ -7,14 +7,11 @@ Open work. A finished item leaves this file.
 - [ ] hooks in general need to be expanded to be able to hook into more locations.
 - [ ] if the test case has options, show them in the inspector when the case is clicked
 ## 2026-11-20
-- [ ] The options tres file should probably be stored in the `user://` folder
 - [ ] we could make the play runners run as headless by default unless a const is specified
 ## 2026-11-28
 - [ ] when running in play mode, show an interface similar to that of the editor dock UI, styled similar to the benchmark suite.
 - `{gdscript} TestTree`
 	- [ ] instead of re-running a test case when the runner button for a test case is clicked again( ie it has already has a results card), scroll to the result card and highlight it
-- `{gdscript} RunCard`
-	- [ ] Add a time  duration for the run
 ## 2026-11-29
 - `{gdscript} TestTree`
 	- [ ] The status does not show `{gdscript} CANCELLED` as a result, I think it probably doesn't show `{gdscript} TIMEOUT` either.
@@ -24,15 +21,7 @@ Open work. A finished item leaves this file.
 - [ ] I could do with a cancel and continue to cancel a hung test, but continue processing the list.
 - [ ] Perhaps the cancel buttons can be moved to the results list. got stuck on `{gdscript} hosts.gd` test and cancel doesn't work.
 ## 2026-12-01
-- [ ] Clear results button should not clear an `{gdscript} INPROGRESS` status
 - [ ] Cancellation still fails to cancel in some cases.
-- `{gdscript} TestTree`
-	- [ ] I could transform the constant values into Enums representing bitflags, and read a single constant
-		- [ ] I could use a `{gdscript} static func` to return the test features
-- `{gdscript} CaseSession`
-	- [ ] The `{gdscript} OK`/ `{gdscript} FAIL` values are swapped with what the engine defines, I really need to change that if I can.
-		- [ ] It's worse than I thought, `{gdscript} _setup` and `{gdscript} _cleanup` use normal values, and the test run itself uses the reverse ones.
-	- [ ] Rename `session.tree` to `session.scene_tree` so its super clear
 ## 2026-12-03
 - [ ] if tracy isn't disconnected during the wait window, then we should continue anyway.
 - [ ] I want to split the status into two lists, one for the run state: stopped, running, paused,  and one for the stopped state: pending, failed, succeeded, timed out, etc.

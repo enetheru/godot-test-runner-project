@@ -71,7 +71,7 @@ class Budget extends TR_Case:
 
 	func _run_test() -> int:
 		await session.scene_tree.create_timer( 0.75 ).timeout
-		return session.TEST_OK
+		return OK
 
 
 static func _static_init() -> void:

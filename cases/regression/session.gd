@@ -24,12 +24,12 @@ class SetupFault extends Plant:
 
 	func _run_test() -> int:
 		body_ran = true
-		return session.TEST_OK
+		return OK
 
 
 class CleanupFault extends Plant:
 	func _run_test() -> int:
-		return session.TEST_OK
+		return OK
 
 	func _cleanup() -> Error:
 		return FAILED
@@ -49,7 +49,7 @@ class PreFault extends Plant:
 
 	func _run_test() -> int:
 		body_ran = true
-		return session.TEST_OK
+		return OK
 
 
 class PostGate extends TR_Hook:
@@ -65,19 +65,19 @@ class PostFault extends Plant:
 		session.hooks.append( PostGate.new() )
 
 	func _run_test() -> int:
-		return session.TEST_OK
+		return OK
 
 
 class ReturnFault extends Plant:
 	func _run_test() -> int:
 		session.check( true, "body" )
-		return session.TEST_FAILED
+		return FAILED
 
 
 class CheckFault extends Plant:
 	func _run_test() -> int:
 		session.check( 1 == 2, "one equals two" )
-		return session.TEST_OK
+		return OK
 
 
 

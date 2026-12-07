@@ -33,4 +33,4 @@ func _configure() -> void:
 
 
 func _run_test() -> int:
-	return session.TEST_OK
+	return OK
