@@ -74,7 +74,7 @@ A strategy or a folder is a strategy session. That walk is [strategy.md](strateg
 
 ## Result
 
-The status is `TR_CaseSession.Status`. `OK` and `FAILED` are the labels for pass and fail. The other labels are the enum names: `TIMEOUT`, `REFUSED`, `SETUP_FAILED`, and `CLEANUP_FAILED`.
+The status is `TR_CaseSession.Status`. `OK` and `FAILED` are the labels for pass and fail. The other labels are the enum names: `TIMEOUT`, `CANCELLED`, and `REFUSED`. A failure outside the run is the phase plus that label, such as `SETUP FAILED` or `CLEANUP FAILED`.
 
 `OK` is a pass and `FAILED` is a fail, the same codes as `Error`. Setup, cleanup, and the body return that code. A comparison that fails leaves the run failed even when the body returns `OK`.
 

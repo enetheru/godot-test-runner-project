@@ -100,17 +100,18 @@ func _configure() -> void:
 
 func _run_test() -> int:
 	session.check( session.budget_s == 4.0, "budget replaced" )
-	await _watch( SetupFault.new(), Status.SETUP_FAILED, true )
-	await _watch( CleanupFault.new(), Status.CLEANUP_FAILED, false )
-	await _watch( PreFault.new(), Status.FAIL, true )
-	await _watch( PostFault.new(), Status.FAIL, false )
-	await _watch( ReturnFault.new(), Status.FAIL, false )
-	await _watch( CheckFault.new(), Status.FAIL, false )
+	await _watch( SetupFault.new(), Status.FAIL, CaseSession.Phase.SETUP, true )
+	await _watch( CleanupFault.new(), Status.FAIL, CaseSession.Phase.CLEANUP, false )
+	await _watch( PreFault.new(), Status.FAIL, CaseSession.Phase.PRE, true )
+	await _watch( PostFault.new(), Status.FAIL, CaseSession.Phase.POST, false )
+	await _watch( ReturnFault.new(), Status.FAIL, CaseSession.Phase.RUN, false )
+	await _watch( CheckFault.new(), Status.FAIL, CaseSession.Phase.RUN, false )
 	return session.runcode
 
 
-func _watch( plant: Plant, expect:Status, skip_body: bool ) -> void:
+func _watch( plant:Plant, expect:Status, expect_phase:CaseSession.Phase, skip_body:bool ) -> void:
 	var got:int = await Drive.run( session, plant )
-	session.check( got == expect, str(Status.find_key(expect)) )
+	session.check( got == expect, str( Status.find_key( expect ) ) )
+	session.check( plant.session.status_phase == expect_phase, str( CaseSession.Phase.find_key( expect_phase ) ) )
 	if skip_body:
-		session.check( not plant.body_ran, str(Status.find_key(expect)) + " skipped the body" )
+		session.check( not plant.body_ran, str( Status.find_key( expect ) ) + " skipped the body" )

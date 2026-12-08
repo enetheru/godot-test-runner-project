@@ -12,9 +12,6 @@ Open work. A finished item leaves this file.
 - [ ] when running in play mode, show an interface similar to that of the editor dock UI, styled similar to the benchmark suite.
 - `{gdscript} TestTree`
 	- [ ] instead of re-running a test case when the runner button for a test case is clicked again( ie it has already has a results card), scroll to the result card and highlight it
-## 2026-11-29
-- `{gdscript} TestTree`
-	- [ ] The status does not show `{gdscript} CANCELLED` as a result, I think it probably doesn't show `{gdscript} TIMEOUT` either.
 ## 2026-11-30
 - [ ] The play versions still don't report their data into the `{gdscript} RunCard`.
 - [ ] The tests are hanging, they should timeout after a certain point and they don't.
