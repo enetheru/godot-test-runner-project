@@ -44,6 +44,11 @@ class TimeoutCase extends TR_Case:
 
 
 	func _configure() -> void:
+		session.phase_budget[ CaseSession.Phase.PRE ] = 0.25
+		session.phase_budget[ CaseSession.Phase.SETUP ] = 0.25
+		session.phase_budget[ CaseSession.Phase.RUN ] = 0.25
+		session.phase_budget[ CaseSession.Phase.CLEANUP ] = 0.25
+		session.phase_budget[ CaseSession.Phase.POST ] = 0.25
 		if timeout_when != CaseSession.Phase.PRE and timeout_when != CaseSession.Phase.POST:
 			return
 		var gate := Gate.new()
@@ -85,28 +90,28 @@ func _children() -> Array:
 		{
 			"name": "PreTimeout",
 			"case": TimeoutCase.new(CaseSession.Phase.PRE),
-			"expect": "pass",
+			"expect": "pre timeout",
 			"hook_plant": true,
 		},
 		{
 			"name": "SetupTimeout",
 			"case": TimeoutCase.new(CaseSession.Phase.SETUP),
-			"expect": "pass",
+			"expect": "setup timeout",
 		},
 		{
 			"name": "RunTimeout",
 			"case": TimeoutCase.new(CaseSession.Phase.RUN),
-			"expect": "pass",
+			"expect": "run timeout",
 		},
 		{
 			"name": "CleanupTimeout",
 			"case": TimeoutCase.new(CaseSession.Phase.CLEANUP),
-			"expect": "pass",
+			"expect": "cleanup timeout",
 		},
 		{
 			"name": "PostTimeout",
 			"case": TimeoutCase.new(CaseSession.Phase.POST),
-			"expect": "pass",
+			"expect": "post timeout",
 			"hook_plant": true,
 		},
 	]

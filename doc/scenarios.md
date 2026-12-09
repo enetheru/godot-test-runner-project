@@ -176,7 +176,7 @@ The case is constructed and `run_test` is called before `add_child`. The body aw
 
 ## Clock
 
-The budget is the host giving up on a body that has not returned. It only helps while the main thread is pumping and the timer is in a tree that is advancing.
+The budget is the host giving up on a phase that has not returned. Each phase gets that budget again, including pre and post. It only helps while the main thread is pumping and the timer is in a tree that is advancing.
 
 ### Replaced budget
 
