@@ -10,7 +10,7 @@ The old `TestBase` runner is gone. A case does not extend `EditorScript`, `Node`
   The body. Configure, pre, setup, the run, cleanup, and post. A GDScript case extends `TR_Case`. The case awaits signals on the host's tree when that host has one.
 
 **Session**
-  `TR_CaseSession`. It runs the case and owns the hooks. `TR_Result` is the record every host passes on: status, `runcode`, host, flavour, hint, reason, path, the log lines, and an `extra` dictionary.
+  `TR_CaseSession`. It runs the case and owns the hooks. `TR_Result` is the record every host passes on: status, `runcode`, host, launch, hint, reason, path, the log lines, and an `extra` dictionary.
 
 **Clock**
   How the session notices time. A tree host uses a timer on a root. The script host uses the iterations of its main loop. Each phase starts that clock again, including pre and post, so a wait in any phase can time out. `budget_s` is the default for every phase. `phase_budget` replaces it for the phases named from configure. The case does not build the clock. Lines are appended to `user://test_runner_results/live.log` as they happen.
@@ -40,7 +40,7 @@ The old `TestBase` runner is gone. A case does not extend `EditorScript`, `Node`
 
 ## Traits
 
-The session calls `features` on the case script before the body and refuses a case the process cannot host. The function returns bits from `TR_Case.Flags`. A subclass replaces the whole mask. No override means every host can run the case.
+The launcher calls `features` on the case script or the strategy script before that row starts. The function returns bits from `TR_Case.Flags`. A subclass replaces the whole mask. No override means every host can run the script. A strategy uses the same bits.
 
 **NEEDS_TREE**
   The case uses a node, `process_frame`, or another signal only a scene tree emits. The script host skips it. The editor and every play flavour can run it.
@@ -59,6 +59,9 @@ The session calls `features` on the case script before the body and refuses a ca
 
 **STRATEGY_CHILD**
   The script is left out of the tree. A strategy may still name its path. A nested class is not a row, so it does not use this bit. The bit does not refuse a run.
+
+**ASSERT**
+  The body calls `assert`. A release export drops that call, so template_release does not run the script. The editor, template_debug, and the script host still do.
 
 ## Launch
 

@@ -3,6 +3,11 @@ extends TR_Strategy
 
 ## Each child asserts during one phase and returns OK.
 ## The host reports fail.
+## Release play drops [code]assert[/code], so this strategy stays off that host.
+
+
+static func features() -> int:
+	return TR_Case.Flags.ASSERT
 
 
 class Gate extends TR_Hook:
