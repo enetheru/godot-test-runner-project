@@ -28,7 +28,13 @@ func _run_test() -> int:
 	session.check( not CaseSession.owns_process( folder ), "folder flag" )
 	session.check( CaseSession.batch_needs_window( PackedStringArray( [ window ] ) ), "window bit" )
 	session.check( not CaseSession.batch_needs_window( PackedStringArray( [ share ] ) ), "share bit" )
-	session.check( CaseSession.batch_needs_window( PackedStringArray( [ folder ] ) ), "folder bit" )
+	var listed:PackedStringArray = DirAccess.get_files_at( folder )
+	var rows:PackedStringArray = PackedStringArray( StrategySession.row_files( folder ) )
+	var folder_window:bool = CaseSession.batch_needs_window( PackedStringArray( [ folder ] ) )
+	session.check( folder_window, "folder bit files=[%s] rows=[%s]" % [
+		", ".join( listed ),
+		", ".join( rows ),
+	] )
 	session.check( CaseSession.is_case_path( child ), "strategy child" )
 	session.check( not StrategySession.is_row_name( child.get_base_dir(), child.get_file() ), "omitted" )
 
@@ -47,5 +53,11 @@ func _run_test() -> int:
 
 	var beside:PackedStringArray = PackedStringArray( [ share, folder ] )
 	var split:Array[PackedStringArray] = CaseSession.launch_batches( beside )
-	session.check( split.size() == 2, "folder opens a window" )
+	var shown:PackedStringArray = PackedStringArray()
+	for group:PackedStringArray in split:
+		shown.append( "[%s]" % ", ".join( group ) )
+	session.check( split.size() == 2, "folder opens a window groups=%d %s" % [
+		split.size(),
+		" ".join( shown ),
+	] )
 	return session.runcode
