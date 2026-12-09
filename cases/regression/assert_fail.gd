@@ -83,28 +83,28 @@ func _children() -> Array:
 		{
 			"name": "PreAssert",
 			"case": AssertCase.new( CaseSession.Phase.PRE ),
-			"expect": "fail",
+			"expect": Status.FAIL,
 			"hook_plant": true,
 		},
 		{
 			"name": "SetupAssert",
 			"case": AssertCase.new( CaseSession.Phase.SETUP ),
-			"expect": "fail",
+			"expect": Status.FAIL,
 		},
 		{
 			"name": "RunAssert",
 			"case": AssertCase.new( CaseSession.Phase.RUN ),
-			"expect": "fail",
+			"expect": Status.FAIL,
 		},
 		{
 			"name": "CleanupAssert",
 			"case": AssertCase.new( CaseSession.Phase.CLEANUP ),
-			"expect": "fail",
+			"expect": Status.FAIL,
 		},
 		{
 			"name": "PostAssert",
 			"case": AssertCase.new( CaseSession.Phase.POST ),
-			"expect": "fail",
+			"expect": Status.FAIL,
 			"hook_plant": true,
 		},
 	]

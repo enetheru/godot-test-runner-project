@@ -51,7 +51,10 @@ The row's report is the line the panel, the play host, and the script host alrea
   A built `TR_Case`. The strategy session runs that instance. The report path is the strategy file, because the body has no file of its own.
 
 **expect**
-  The status word that passes. Empty means `pass`.
+  A `CaseSession.Status`. Absent means `PASS`.
+
+**phase**
+  A `CaseSession.Phase`. Present when that status has to land in one phase. Absent means any phase.
 
 **skip**
   A line for a child that does not run. The row does not fail for it.
@@ -59,7 +62,7 @@ The row's report is the line the panel, the play host, and the script host alrea
 **hook_plant**
   True when the plant itself is the pre or post hook. A hook error on any other child fails the row even when the status word matches.
 
-`_accept` is the verdict. The base compares the status word to `expect`.
+`_accept` is the verdict. The base compares the status to `expect`, and the phase when the child names one.
 
 Two shapes cover the expansions.
 

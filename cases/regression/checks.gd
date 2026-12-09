@@ -60,11 +60,11 @@ func _children() -> Array:
 		{
 			"name": "Pass",
 			"case": CheckCase.new( false ),
-			"expect": "pass",
+			"expect": Status.PASS,
 		},
 		{
 			"name": "Fail",
 			"case": CheckCase.new( true ),
-			"expect": "fail",
+			"expect": Status.FAIL,
 		},
 	]

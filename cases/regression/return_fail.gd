@@ -88,28 +88,33 @@ func _children() -> Array:
 		{
 			"name": "PreReturn",
 			"case": ReturnCase.new( CaseSession.Phase.PRE ),
-			"expect": "pre failed",
+			"expect": Status.FAIL,
+			"phase": CaseSession.Phase.PRE,
 			"hook_plant": true,
 		},
 		{
 			"name": "SetupReturn",
 			"case": ReturnCase.new( CaseSession.Phase.SETUP ),
-			"expect": "setup failed",
+			"expect": Status.FAIL,
+			"phase": CaseSession.Phase.SETUP,
 		},
 		{
 			"name": "RunReturn",
 			"case": ReturnCase.new( CaseSession.Phase.RUN ),
-			"expect": "run failed",
+			"expect": Status.FAIL,
+			"phase": CaseSession.Phase.RUN,
 		},
 		{
 			"name": "CleanupReturn",
 			"case": ReturnCase.new( CaseSession.Phase.CLEANUP ),
-			"expect": "cleanup failed",
+			"expect": Status.FAIL,
+			"phase": CaseSession.Phase.CLEANUP,
 		},
 		{
 			"name": "PostReturn",
 			"case": ReturnCase.new( CaseSession.Phase.POST ),
-			"expect": "post failed",
+			"expect": Status.FAIL,
+			"phase": CaseSession.Phase.POST,
 			"hook_plant": true,
 		},
 	]

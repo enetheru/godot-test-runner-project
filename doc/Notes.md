@@ -22,5 +22,5 @@ Open work. A finished item leaves this file.
 ## 2026-12-09
 - [ ] I don't understand why `service.gd` has `_BATCH_UID` to load `batch.gd`
 - [ ] `CaseSession.Status` needs to be re-ordered
-- [ ] strategy `expecting` is a string which seems under specified.
+- [x] strategy `expecting` is a string which seems under specified.
 - [ ] strategy is also not well represented in the run report

@@ -90,28 +90,33 @@ func _children() -> Array:
 		{
 			"name": "PreTimeout",
 			"case": TimeoutCase.new(CaseSession.Phase.PRE),
-			"expect": "pre timeout",
+			"expect": Status.TIMEOUT,
+			"phase": CaseSession.Phase.PRE,
 			"hook_plant": true,
 		},
 		{
 			"name": "SetupTimeout",
 			"case": TimeoutCase.new(CaseSession.Phase.SETUP),
-			"expect": "setup timeout",
+			"expect": Status.TIMEOUT,
+			"phase": CaseSession.Phase.SETUP,
 		},
 		{
 			"name": "RunTimeout",
 			"case": TimeoutCase.new(CaseSession.Phase.RUN),
-			"expect": "run timeout",
+			"expect": Status.TIMEOUT,
+			"phase": CaseSession.Phase.RUN,
 		},
 		{
 			"name": "CleanupTimeout",
 			"case": TimeoutCase.new(CaseSession.Phase.CLEANUP),
-			"expect": "cleanup timeout",
+			"expect": Status.TIMEOUT,
+			"phase": CaseSession.Phase.CLEANUP,
 		},
 		{
 			"name": "PostTimeout",
 			"case": TimeoutCase.new(CaseSession.Phase.POST),
-			"expect": "post timeout",
+			"expect": Status.TIMEOUT,
+			"phase": CaseSession.Phase.POST,
 			"hook_plant": true,
 		},
 	]

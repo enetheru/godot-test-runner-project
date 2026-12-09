@@ -86,28 +86,33 @@ func _children() -> Array:
 		{
 			"name": "PreCancel",
 			"case": CancelCase.new(CaseSession.Phase.PRE),
-			"expect": "pre cancelled",
+			"expect": Status.CANCELLED,
+			"phase": CaseSession.Phase.PRE,
 			"hook_plant": true,
 		},
 		{
 			"name": "SetupCancel",
 			"case": CancelCase.new(CaseSession.Phase.SETUP),
-			"expect": "setup cancelled",
+			"expect": Status.CANCELLED,
+			"phase": CaseSession.Phase.SETUP,
 		},
 		{
 			"name": "RunCancel",
 			"case": CancelCase.new(CaseSession.Phase.RUN),
-			"expect": "run cancelled",
+			"expect": Status.CANCELLED,
+			"phase": CaseSession.Phase.RUN,
 		},
 		{
 			"name": "CleanupCancel",
 			"case": CancelCase.new(CaseSession.Phase.CLEANUP),
-			"expect": "cleanup cancelled",
+			"expect": Status.CANCELLED,
+			"phase": CaseSession.Phase.CLEANUP,
 		},
 		{
 			"name": "PostCancel",
 			"case": CancelCase.new(CaseSession.Phase.POST),
-			"expect": "post cancelled",
+			"expect": Status.CANCELLED,
+			"phase": CaseSession.Phase.POST,
 			"hook_plant": true,
 		},
 	]
