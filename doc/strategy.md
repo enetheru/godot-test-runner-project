@@ -38,7 +38,7 @@ The strategy session walks its children. A case child gets a case session. A str
 
 The walk keeps the paths it has already entered. A strategy that names an ancestor is refused. The folder strategy is not a file in the folder, so a folder run does not find itself and start again.
 
-The row's report is the line the panel, the play host, and the script host already read. One status for the row. The children's lines sit in the output.
+The row's report is the line the panel, the play host, and the script host already read. One status for the row. The children's lines sit in the output. The result also keeps each child. The results card shows that status and a button for each child. A case shows the status alone.
 
 ## Children
 
