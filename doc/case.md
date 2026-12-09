@@ -54,13 +54,16 @@ The session calls `features` on the case script before the body and refuses a ca
 **NEEDS_MAIN_SCENE**
   The case assumes the project main scene is the current scene. Any other scene, and the script host, skip it.
 
+**NEEDS_WINDOW**
+  The case reads the game window. A player launch that omits this bit starts the executable with `--headless`. The script host, and a headless player, skip the case.
+
 ## Launch
 
 The dock and `TESTS_RUN` construct the session, attach the tree clock to the editor tree, and run the case.
 
 Right-click Run is that same call. The item is added when the selected path is a case or a strategy. A right-click in the code buffer is not a request to run the file. File > Run belongs to an `EditorScript`, and a case is not one.
 
-Play starts the player scene. That scene attaches the tree clock to the game root and runs what it was given. The editor binary reaches the scene through a normal play launch. `template_debug` and `template_release` reach it through the pack.
+Play starts the player scene. That scene attaches the tree clock to the game root and runs what it was given. The editor binary reaches the scene through a normal play launch. `template_debug` and `template_release` reach it through the pack. The player executable starts with `--headless` unless a case in that launch sets `NEEDS_WINDOW`. A case that sets the bit does not share the launch with a case that omits it.
 
 The script host points `-s` at the runner's main loop. That loop attaches the loop clock and runs what it was given. A case whose mask includes `NEEDS_TREE` is refused before the body. A case that only checks values can run.
 
