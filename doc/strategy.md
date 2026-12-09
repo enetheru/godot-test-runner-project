@@ -85,14 +85,47 @@ The product is place × trigger. Place is `config`, `pre`, `setup`, `run`, `clea
 | `cleanup` | `retcode` | `cleanup failed` |
 | `post` | `retcode` | `fail` |
 
-The hand-written scripts under `res://cases/TR Features/failure/` are still separate rows. A run of that folder fails, because a folder expects every child to pass and those scripts do not. Removing one edits its paragraph in [scenarios.md](scenarios.md) first.
+The return-failure scripts that used to sit beside this matrix are the children of `res://cases/regression/return_fail.gd`. The assert at each phase is `res://cases/regression/assert_fail.gd`. The check and the main-scene refusal are still separate rows under `res://cases/regression/failure/`. A run of that folder fails, because a folder expects every child to pass and the check does not. Removing one edits its paragraph in [scenarios.md](scenarios.md) first.
 
 `failure_matrix.tres`, beside the script, trims place and trigger. A missing file means those seven cells. A listed pair with no expected status produces a line such as `pre / runcode_manual — no expected status` and does not run. `assert` and `config` are in the product and have no expected status, so they stay off the default lists.
 
 The card line names the pair and the two words: `run / retcode status=fail expected=fail`. A wrong expected word fails the row and that line shows the pair. A hook error is indented under the child. On a child that is not itself the pre or post plant, that hook line fails the row.
 
+## Return
+
+`res://cases/regression/return_fail.gd` is one row. Each child returns fail in one phase, the way phase cancel stops in one phase. Setup, the run, and cleanup return that code from the phase. Pre and post return it from a hook appended in configure. Those two children are the hook plant, so the hook error is the expected result. The row passes when every child reports the phase plus fail.
+
+| Child | Expected status |
+| --- | --- |
+| `PreReturn` | `pre failed` |
+| `SetupReturn` | `setup failed` |
+| `RunReturn` | `run failed` |
+| `CleanupReturn` | `cleanup failed` |
+| `PostReturn` | `post failed` |
+
+## Checks
+
+`res://cases/regression/checks.gd` is one row. Pass runs every comparison helper and returns the session result. Fail lets one comparison fail, passes a later check, and returns pass. The row passes when Pass reports pass and Fail reports fail.
+
+| Child | Expected status |
+| --- | --- |
+| `Pass` | `pass` |
+| `Fail` | `fail` |
+
+## Assert
+
+`res://cases/regression/assert_fail.gd` is one row. Each child executes `assert(false)` in one phase and returns OK. Pre and post do that from a hook appended in configure. The phase return stays OK, so the host reports fail from the assertion.
+
+| Child | Expected status |
+| --- | --- |
+| `PreAssert` | `fail` |
+| `SetupAssert` | `fail` |
+| `RunAssert` | `fail` |
+| `CleanupAssert` | `fail` |
+| `PostAssert` | `fail` |
+
 ## A folder
 
 `res://cases/proof` is a small folder of ordinary cases. `hooks.gd` and `value.gd` pass on a play host. `frame.gd` passes its body. A capture crop that fails in post still fails that child, and the folder fails with it.
 
-`res://cases/TR Features/failure` fails until those scripts leave.
+`res://cases/regression/failure` still fails a folder run. The check does not pass.

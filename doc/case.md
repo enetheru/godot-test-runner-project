@@ -57,6 +57,9 @@ The session calls `features` on the case script before the body and refuses a ca
 **NEEDS_WINDOW**
   The case reads the game window. A player launch that omits this bit starts the executable with `--headless`. The script host, and a headless player, skip the case.
 
+**STRATEGY_CHILD**
+  The script is left out of the tree. A strategy may still name its path. A nested class is not a row, so it does not use this bit. The bit does not refuse a run.
+
 ## Launch
 
 The dock and `TESTS_RUN` construct the session, attach the tree clock to the editor tree, and run the case.

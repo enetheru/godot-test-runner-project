@@ -12,19 +12,19 @@ A comparison, a return, and an assert are the ways the body records its own resu
 
 ### Checking a Value
 
-The body compares a few values and returns the session result. The case needs no tree. The host reports pass. The file is `res://cases/TR Features/checks.gd`.
+The body compares a few values and returns the session result. The case needs no tree. The host reports pass. Pass in `res://cases/regression/checks.gd` is that body.
 
 ### Failed check
 
-One comparison fails, and the body still returns pass. The host reports fail. The label is an output line, and the return leaves the check failed. The file is `res://cases/TR Features/failure/check.gd`. It passes one comparison, fails `1 == 2`, passes a later check, and returns pass.
+One comparison fails, and the body still returns pass. The host reports fail. The label is an output line, and the return leaves the check failed. Fail in `res://cases/regression/checks.gd` passes one comparison, fails `1 == 2`, passes a later check, and returns pass.
 
 ### Fail return
 
-Every check passes, and the body returns fail. The host reports fail. The file is `res://cases/TR Features/failure/return_code.gd`.
+Every check passes, and the body returns fail. The host reports fail. RunReturn in `res://cases/regression/return_fail.gd` is that body.
 
 ### Assert
 
-The body executes `assert(false)` and has nothing after it. The editor host and a template_debug play report fail. template_release refuses the case before the body, because that flavour compiles `assert` out. `res://tests/test_runner/test_001/test_assert_fail.gd` is that body on the old base, and it stays until a feature file exists.
+Each phase executes `assert(false)` and returns OK. The host reports fail. PreAssert, SetupAssert, RunAssert, CleanupAssert, and PostAssert in `res://cases/regression/assert_fail.gd` are that run. template_release refuses the case before the body, because that flavour compiles `assert` out. `res://tests/test_runner/test_001/test_assert_fail.gd` is that body on the old base.
 
 ## Coroutines
 
@@ -96,11 +96,11 @@ Setup parents a node, the body uses it, and cleanup frees it. A tree host report
 
 ### Setup error
 
-Setup returns an error and has acquired nothing. The host reports setup failed and stops before the body and before cleanup. The file is `res://cases/TR Features/failure/setup.gd`. The body would fail a check if it ran. Anything acquired before that error has to be released in setup, because cleanup will not run.
+Setup returns an error and has acquired nothing. The host reports setup failed and stops before the body and before cleanup. SetupReturn in `res://cases/regression/return_fail.gd` is that run. The body would fail a check if it ran. Anything acquired before that error has to be released in setup, because cleanup will not run.
 
 ### Cleanup error
 
-The body passes and cleanup returns an error. The host reports cleanup failed. The file is `res://cases/TR Features/failure/cleanup.gd`.
+The body passes and cleanup returns an error. The host reports cleanup failed. CleanupReturn in `res://cases/regression/return_fail.gd` is that run.
 
 ### Halfway
 
@@ -216,11 +216,11 @@ Configure installs a hook. Pre runs before the body. Post appends a line. The ho
 
 ### Pre fails
 
-Pre settles an error. The host reports fail, the output names the hook, and the host stops before the body. The file is `res://cases/TR Features/failure/pre.gd`.
+Pre settles an error. The host reports fail, the output names the hook, and the host stops before the body. PreReturn in `res://cases/regression/return_fail.gd` is that run.
 
 ### Post fails
 
-The body passes and post settles an error. The host reports fail. The output names the hook. The file is `res://cases/TR Features/failure/post.gd`.
+The body passes and post settles an error. The host reports fail. The output names the hook. PostReturn in `res://cases/regression/return_fail.gd` is that run.
 
 ### Capture
 
@@ -260,11 +260,11 @@ The case is running where scripts reload, dialogs open, and the dock scans files
 
 ### Editor only
 
-The body checks that the host is the editor and that the hint is set. The editor host reports pass. Play and the script host refuse the case before the body, reason `editor_only`. The file is `res://cases/TR Features/editor_only.gd`.
+The body checks that the host is the editor and that the hint is set. The editor host reports pass. Play and the script host refuse the case before the body, reason `editor_only`. The file is `res://cases/regression/flags/editor_only.gd`.
 
 ### Main scene
 
-The case needs the project main scene. A play of that scene reports pass. The editor dock and the script host refuse the case when another scene was the one started, reason `needs_main_scene`. The file is `res://cases/TR Features/failure/main_scene.gd`.
+The case needs the project main scene. A play of that scene reports pass. The editor dock and the script host refuse the case when another scene was the one started, reason `needs_main_scene`. The file is `res://cases/regression/flags/needs_main_scene.gd`.
 
 ### File saved during the run
 

@@ -4,6 +4,27 @@ extends TR_Strategy
 ## Each child cancels during one phase and waits there.
 ## The host reports that phase as cancelled.
 
+
+class Gate extends TR_Hook:
+	var cancel_when:int
+
+	signal never_emitted
+
+
+	func _pre() -> Error:
+		if cancel_when == CaseSession.Phase.PRE:
+			session.cancel()
+			await never_emitted
+		return OK
+
+
+	func _post() -> Error:
+		if cancel_when == CaseSession.Phase.POST:
+			session.cancel()
+			await never_emitted
+		return OK
+
+
 class CancelCase extends TR_Case:
 	var cancel_when:int
 
@@ -20,6 +41,14 @@ class CancelCase extends TR_Case:
 
 	func _description() -> String:
 		return ""
+
+
+	func _configure() -> void:
+		if cancel_when != CaseSession.Phase.PRE and cancel_when != CaseSession.Phase.POST:
+			return
+		var gate := Gate.new()
+		gate.cancel_when = cancel_when
+		session.hooks.append(gate)
 
 
 	func _setup() -> int:
@@ -55,6 +84,12 @@ func _description() -> String:
 func _children() -> Array:
 	return [
 		{
+			"name": "PreCancel",
+			"case": CancelCase.new(CaseSession.Phase.PRE),
+			"expect": "pre cancelled",
+			"hook_plant": true,
+		},
+		{
 			"name": "SetupCancel",
 			"case": CancelCase.new(CaseSession.Phase.SETUP),
 			"expect": "setup cancelled",
@@ -68,5 +103,11 @@ func _children() -> Array:
 			"name": "CleanupCancel",
 			"case": CancelCase.new(CaseSession.Phase.CLEANUP),
 			"expect": "cleanup cancelled",
+		},
+		{
+			"name": "PostCancel",
+			"case": CancelCase.new(CaseSession.Phase.POST),
+			"expect": "post cancelled",
+			"hook_plant": true,
 		},
 	]
