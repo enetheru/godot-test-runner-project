@@ -24,21 +24,21 @@ class CancelCase extends TR_Case:
 
 	func _setup() -> int:
 		if cancel_when == CaseSession.Phase.SETUP:
-			session._stop()
+			session.cancel()
 			await never_emitted
 		return OK
 
 
 	func _run_test() -> int:
 		if cancel_when == CaseSession.Phase.RUN:
-			session._stop()
+			session.cancel()
 			await never_emitted
 		return OK
 
 
 	func _cleanup() -> int:
 		if cancel_when == CaseSession.Phase.CLEANUP:
-			session._stop()
+			session.cancel()
 			await never_emitted
 		return OK
 
