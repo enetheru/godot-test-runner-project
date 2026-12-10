@@ -13,7 +13,7 @@ The old `TestBase` runner is gone. A case does not extend `EditorScript`, `Node`
   `TR_CaseSession`. It runs the case and owns the hooks. `TR_Result` is the record every host passes on: status, `runcode`, host, launch, hint, reason, path, the log lines, and an `extra` dictionary.
 
 **Clock**
-  How the session notices time. A tree host uses a timer on a root. The script host uses the iterations of its main loop. Each phase starts that clock again, including pre and post, so a wait in any phase can time out. `budget_s` is the default for every phase. `phase_budget` replaces it for the phases named from configure. The case does not build the clock. Lines are appended to `user://test_runner_results/live.log` as they happen.
+  How the session notices time. A tree host uses a timer on a root. The script host uses the iterations of its main loop. Each phase starts that clock again, including pre and post, so a wait in any phase can time out. `budget_s` is the default for every phase. `phase_budget` replaces it for the phases named from configure. A bound hook raises a phase the case left unnamed, up to the seconds that hook's own wait needs. The case does not build the clock. Lines are appended to `user://test_runner_results/live.log` as they happen.
 
 **Editor**
   The editing process. Hint is true. The dock, the context menu, and `TESTS_RUN` live here. The editor's own scene tree is the tree.
@@ -91,6 +91,6 @@ The status is `TR_CaseSession.Status`. `OK` and `FAILED` are the labels for pass
 
 ## Hooks
 
-A hook named by the options list, or by `hook_paths`, loads before configure. A case appends a hook of its own in configure. Pre runs before the body. Post runs after the run has a status, including a timeout.
+A hook named by the options list, or by `hook_paths`, loads before configure. A case appends a hook of its own in configure. When the hook is bound, it raises a phase the case left unnamed. Pre runs before the body. Post runs after the run has a status, including a timeout.
 
 Capture follows the host's main loop. On a tree it waits for a process frame. On the script host it waits for the loop's next turn, which is when the platform frame mark applies a queued profiler enable. The crop of the saved trace is still post, and a crop error fails that run.
