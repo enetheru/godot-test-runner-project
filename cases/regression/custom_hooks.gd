@@ -1,10 +1,10 @@
 @tool
 extends TR_Case
 
-## Configure replaces the budget and installs hooks.
+## Configure names the run budget and installs hooks.
 ##
-## Pre runs before the body. Post appends an output line. [code]budget_s[/code]
-## is the value configure replaces.
+## Pre runs before the body. Post appends an output line. The run phase
+## is the value configure stores.
 
 class Probe extends TR_Hook:
 	var saw_pre: bool = false
@@ -30,28 +30,26 @@ class Probe extends TR_Hook:
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
 
-static func _static_init() -> void:
-	config.budget_s = 9.0
-
-
 func _title() -> String:
 		return ""
 
 
 func _description() -> String:
-	return "Configure replaces the budget and installs hooks. Pre runs before the body. Post appends an output line. budget_s is the value configure replaces."
+	return "Configure names the run budget and installs hooks. Pre runs before the body. Post appends an output line. The run phase is the value configure stores."
 
 
 func _configure() -> void:
-	session.check( session.budget_s == 9.0, "constant" )
-	session.budget_s = 2.5
+	var run_budget:float = session.phase_budget[CaseSession.Phase.RUN]
+	session.check( run_budget == 5.0, "default" )
+	session.phase_budget[ CaseSession.Phase.RUN ] = 2.5
 	var probe := Probe.new()
 	probe.sink = session
 	session.hooks.append( probe )
 
 
 func _run_test() -> int:
-	session.check( session.budget_s == 2.5, "budget" )
+	var run_budget:float = session.phase_budget[CaseSession.Phase.RUN]
+	session.check( run_budget == 2.5, "budget" )
 	var installed: Probe = null
 	for hook: TR_Hook in session.hooks:
 		if hook is Probe:

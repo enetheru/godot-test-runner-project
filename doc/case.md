@@ -13,7 +13,7 @@ The old `TestBase` runner is gone. A case does not extend `EditorScript`, `Node`
   `TR_CaseSession`. It runs the case and owns the hooks. `TR_Result` is the record every host passes on: status, `runcode`, host, launch, hint, reason, path, the log lines, and an `extra` dictionary.
 
 **Clock**
-  How the session notices time. A tree host uses a timer on a root. The script host uses the iterations of its main loop. Each phase starts that clock again, including pre and post, so a wait in any phase can time out. `budget_s` is the default for every phase. `phase_budget` replaces it for the phases named from configure. A bound hook raises a phase the case left unnamed, up to the seconds that hook's own wait needs. The case does not build the clock. Lines are appended to `user://test_runner_results/live.log` as they happen.
+  How the session notices time. A tree host uses a timer on a root. The script host uses the iterations of its main loop. Each phase starts that clock again, including pre and post, so a wait in any phase can time out. `phase_budget` is the only duration the clock reads. A phase the case does not name uses the five seconds declared on the session. Configure writes the phases it wants to change. A bound hook adds its own wait onto one phase. The case does not build the clock. Lines are appended to `user://test_runner_results/live.log` as they happen.
 
 **Editor**
   The editing process. Hint is true. The dock, the context menu, and `TESTS_RUN` live here. The editor's own scene tree is the tree.
