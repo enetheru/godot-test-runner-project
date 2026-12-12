@@ -1,15 +1,40 @@
 @tool
 extends TR_Case
 
+##[codeblock lang=text]
+##│  ___        _               _  _          _
+##│ / __|  _ __| |_ ___ _ __   | || |___  ___| |__ ___
+##│| (_| || (_-<  _/ _ \ '  \  | __ / _ \/ _ \ / /(_-<
+##│ \___\_,_/__/\__\___/_|_|_| |_||_\___/\___/_\_\/__/
+##╰─────────────────────────────────────────────────────
+##[/codeblock]Configure names the run budget and installs hooks.
+##
+## Description.
+##[br][br]
+## More detail…
 ## Configure names the run budget and installs hooks.
 ##
 ## Pre runs before the body. Post appends an output line. The run phase
 ## is the value configure stores.
 
 class Probe extends TR_Hook:
+	# ██████  ██████   ██████  ██████  ███████ ██████  ████████ ██ ███████ ███████ #
+	# ██   ██ ██   ██ ██    ██ ██   ██ ██      ██   ██    ██    ██ ██      ██      #
+	# ██████  ██████  ██    ██ ██████  █████   ██████     ██    ██ █████   ███████ #
+	# ██      ██   ██ ██    ██ ██      ██      ██   ██    ██    ██ ██           ██ #
+	# ██      ██   ██  ██████  ██      ███████ ██   ██    ██    ██ ███████ ███████ #
+	func                        ________PROPERTIES_______              ()->void:pass
+
 	var saw_pre: bool = false
 	var sink: CaseSession
 
+
+	#      ██████  ██    ██ ███████ ██████  ██████  ██ ██████  ███████ ███████     #
+	#     ██    ██ ██    ██ ██      ██   ██ ██   ██ ██ ██   ██ ██      ██          #
+	#     ██    ██ ██    ██ █████   ██████  ██████  ██ ██   ██ █████   ███████     #
+	#     ██    ██  ██  ██  ██      ██   ██ ██   ██ ██ ██   ██ ██           ██     #
+	#      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
+	func                        ________OVERRIDES________              ()->void:pass
 
 	func _pre() -> Error:
 		saw_pre = true

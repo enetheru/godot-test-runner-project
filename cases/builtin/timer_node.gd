@@ -1,13 +1,45 @@
 @tool
 extends TR_Case
 
-## One Timer node. Setup adds it. The body walks its controls. Cleanup frees it.
+##[codeblock lang=text]
+##│ _____ _                              _
+##│|_   _(_)_ __  ___ _ _   _ _  ___  __| |___
+##│  | | | | '  \/ -_) '_| | ' \/ _ \/ _` / -_)
+##│  |_| |_|_|_|_\___|_|   |_||_\___/\__,_\___|
+##╰──────────────────────────────────────────────
+##[/codeblock]One Timer node. Setup adds it. The body walks its controls. Cleanup frees it.
 
-## Setup parents a Timer on the scene tree.
-static func features() -> int:
-	return Flags.NEEDS_TREE
+# ██████  ██████   ██████  ██████  ███████ ██████  ████████ ██ ███████ ███████ #
+# ██   ██ ██   ██ ██    ██ ██   ██ ██      ██   ██    ██    ██ ██      ██      #
+# ██████  ██████  ██    ██ ██████  █████   ██████     ██    ██ █████   ███████ #
+# ██      ██   ██ ██    ██ ██      ██      ██   ██    ██    ██ ██           ██ #
+# ██      ██   ██  ██████  ██      ███████ ██   ██    ██    ██ ███████ ███████ #
+func                        ________PROPERTIES_______              ()->void:pass
 
 var _timer: Timer
+
+
+#             ███████ ██    ██ ███████ ███    ██ ████████ ███████              #
+#             ██      ██    ██ ██      ████   ██    ██    ██                   #
+#             █████   ██    ██ █████   ██ ██  ██    ██    ███████              #
+#             ██       ██  ██  ██      ██  ██ ██    ██         ██              #
+#             ███████   ████   ███████ ██   ████    ██    ███████              #
+func                        __________EVENTS_________              ()->void:pass
+
+func _on_timeout() -> void:
+	pass
+
+
+#      ██████  ██    ██ ███████ ██████  ██████  ██ ██████  ███████ ███████     #
+#     ██    ██ ██    ██ ██      ██   ██ ██   ██ ██ ██   ██ ██      ██          #
+#     ██    ██ ██    ██ █████   ██████  ██████  ██ ██   ██ █████   ███████     #
+#     ██    ██  ██  ██  ██      ██   ██ ██   ██ ██ ██   ██ ██           ██     #
+#      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
+func                        ________OVERRIDES________              ()->void:pass
+
+## Setup parents a Timer on the scene tree.
+static func _features() -> int:
+	return Flags.NEEDS_TREE
 
 
 func _title() -> String:
@@ -56,6 +88,13 @@ func _cleanup() -> Error:
 	node.free()
 	return OK
 
+
+#       ██ ███    ██ ████████ ███████ ██████  ███    ██  █████  ██             #
+#       ██ ████   ██    ██    ██      ██   ██ ████   ██ ██   ██ ██             #
+#       ██ ██ ██  ██    ██    █████   ██████  ██ ██  ██ ███████ ██             #
+#       ██ ██  ██ ██    ██    ██      ██   ██ ██  ██ ██ ██   ██ ██             #
+#       ██ ██   ████    ██    ███████ ██   ██ ██   ████ ██   ██ ███████        #
+func                        ________INTERNAL_________              ()->void:pass
 
 func _read_setup() -> void:
 	var _one_shot: bool = _timer.one_shot
@@ -124,7 +163,3 @@ func _autostart() -> void:
 	_timer.autostart = true
 	var _armed: bool = _timer.has_autostart()
 	_timer.autostart = false
-
-
-func _on_timeout() -> void:
-	pass

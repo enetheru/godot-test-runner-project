@@ -3,7 +3,7 @@ extends TR_Case
 
 ## The body runs only where a scene tree exists.
 
-static func features() -> int:
+static func _features() -> int:
 	return Flags.NEEDS_TREE
 
 

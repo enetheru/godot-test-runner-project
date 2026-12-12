@@ -40,7 +40,7 @@ The old `TestBase` runner is gone. A case does not extend `EditorScript`, `Node`
 
 ## Traits
 
-The launcher calls `features` on the case script or the strategy script before that row starts. The function returns bits from `TR_Case.Flags`. A subclass replaces the whole mask. No override means every host can run the script. A strategy uses the same bits.
+The launcher calls `_features` on the case script or the strategy script before that row starts. The function returns bits from `TR_Case.Flags`. A subclass replaces the whole mask. No override means every host can run the script. A strategy uses the same bits.
 
 **NEEDS_TREE**
   The case uses a node, `process_frame`, or another signal only a scene tree emits. The script host skips it. The editor and every play flavour can run it.

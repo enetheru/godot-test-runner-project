@@ -3,7 +3,7 @@ extends TR_Case
 
 ## This script is left out of the tree. A strategy may still name its path.
 
-static func features() -> int:
+static func _features() -> int:
 	return Flags.STRATEGY_CHILD
 
 

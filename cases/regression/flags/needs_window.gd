@@ -3,7 +3,7 @@ extends TR_Case
 
 ## The body runs only when the host has a window.
 
-static func features() -> int:
+static func _features() -> int:
 	return Flags.NEEDS_WINDOW
 
 

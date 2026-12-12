@@ -3,7 +3,7 @@ extends TR_Case
 
 ## The body runs only on a play host.
 
-static func features() -> int:
+static func _features() -> int:
 	return Flags.PLAY_ONLY
 
 

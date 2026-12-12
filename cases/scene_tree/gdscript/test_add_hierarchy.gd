@@ -3,10 +3,6 @@ extends TR_Case
 
 ## Setup builds a detached tree. The body adds that tree's root.
 
-## Setup builds a tree and the body parents its root.
-static func features() -> int:
-	return Flags.NEEDS_TREE
-
 # Scene callbacks. The call is the cost.
 const _Callbacks: GDScript = preload( "res://cases/scene_tree/gdscript/node_callbacks.gd" )
 
@@ -31,6 +27,11 @@ var _root: Node
 #     ██    ██  ██  ██  ██      ██   ██ ██   ██ ██ ██   ██ ██           ██     #
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
+
+## Setup builds a tree and the body parents its root.
+static func _features() -> int:
+	return Flags.NEEDS_TREE
+
 
 func _title() -> String:
 		return ""

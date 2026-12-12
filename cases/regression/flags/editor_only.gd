@@ -3,7 +3,7 @@ extends TR_Case
 
 ## The body runs only in the editor.
 
-static func features() -> int:
+static func _features() -> int:
 	return Flags.EDITOR_ONLY
 
 
