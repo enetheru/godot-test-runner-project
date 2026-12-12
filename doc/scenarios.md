@@ -264,7 +264,7 @@ The body checks that the host is the editor and that the hint is set. The editor
 
 ### Main scene
 
-The case needs the project main scene. A play of that scene reports pass. The editor dock and the script host refuse the case when another scene was the one started, reason `needs_main_scene`. The file is `res://cases/regression/flags/needs_main_scene.gd`.
+The row is `res://cases/regression/flags/needs_main_scene.gd`. The child carries `NEEDS_MAIN_SCENE`. A host whose current scene is the project main scene runs the body, and the row expects pass. The test-runner play columns start the player scene, and the script host has no scene tree, so the child is refused before the body and the row expects that refusal. The editor dock expects a refusal while another scene is open.
 
 ### File saved during the run
 
