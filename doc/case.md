@@ -75,7 +75,7 @@ The script host points `-s` at the runner's main loop. That loop attaches the lo
 
 Play and the script host run the paths they are given in one executable. Each path still gets its own session. That session loads its own hooks, runs pre, then setup, the body, and cleanup, then post.
 
-A case sets `OWN_PROCESS` when it wants a fresh executable. Absent means share. The editor host is this editor, so the constant changes nothing there. A folder or a strategy is one walk inside the executable that started it, and a child that sets `OWN_PROCESS` stays in that walk.
+A case sets `OWN_PROCESS` when it wants a fresh executable. Absent means share. A case joins the launch already opened for the executable it can share, including when another case sits between them in the list. The editor host is this editor, so the constant changes nothing there. A folder or a strategy is one walk inside the executable that started it, and a child that sets `OWN_PROCESS` stays in that walk.
 
 When a shared executable stops before every path has reported, the launcher runs the first silent path on its own and then continues with the paths that never started.
 

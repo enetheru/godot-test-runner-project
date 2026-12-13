@@ -1,7 +1,7 @@
 @tool
 extends TR_Case
 
-## Neighbours share a launch. An own-process case is alone.
+## Cases that can share a launch share one. An own-process case is alone.
 ## A window case does not share with a headless case.
 
 const StrategySession = preload( "res://addons/enetheru.test-runner/runner/strategy_session.gd" )
@@ -12,7 +12,7 @@ func _title() -> String:
 
 
 func _description() -> String:
-	return "Neighbours share a launch. An own-process case is alone. A window case does not share with a headless case."
+	return "Cases that can share a launch share one. An own-process case is alone. A window case does not share with a headless case."
 
 
 func _run_test() -> int:
@@ -40,16 +40,27 @@ func _run_test() -> int:
 
 	var paths:PackedStringArray = PackedStringArray( [ share, own, share, window ] )
 	var batches:Array[PackedStringArray] = CaseSession.launch_batches( paths )
-	session.check( batches.size() == 4, "four launches" )
-	if batches.size() == 4:
-		session.check( batches[ 0 ].size() == 1 and batches[ 0 ][ 0 ] == share, "leading share" )
+	session.check( batches.size() == 3, "three launches" )
+	if batches.size() == 3:
+		session.check( batches[ 0 ].size() == 2 and batches[ 0 ][ 0 ] == share and batches[ 0 ][ 1 ] == share, "shares across own" )
 		session.check( batches[ 1 ].size() == 1 and batches[ 1 ][ 0 ] == own, "own launch" )
-		session.check( batches[ 2 ].size() == 1 and batches[ 2 ][ 0 ] == share, "second share" )
-		session.check( batches[ 3 ].size() == 1 and batches[ 3 ][ 0 ] == window, "window launch" )
+		session.check( batches[ 2 ].size() == 1 and batches[ 2 ][ 0 ] == window, "window launch" )
 
 	var together:PackedStringArray = PackedStringArray( [ share, share ] )
 	var one:Array[PackedStringArray] = CaseSession.launch_batches( together )
 	session.check( one.size() == 1 and one[ 0 ].size() == 2, "shares together" )
+
+	var bridged:PackedStringArray = PackedStringArray( [ share, window, share, window ] )
+	var joined:Array[PackedStringArray] = CaseSession.launch_batches( bridged )
+	session.check( joined.size() == 2, "window does not split shares" )
+	if joined.size() == 2:
+		session.check( joined[ 0 ].size() == 2 and joined[ 1 ].size() == 2, "both kinds joined" )
+
+	var owns:PackedStringArray = PackedStringArray( [ own, share, own ] )
+	var apart:Array[PackedStringArray] = CaseSession.launch_batches( owns )
+	session.check( apart.size() == 3, "each own stays apart" )
+	if apart.size() == 3:
+		session.check( apart[ 0 ][ 0 ] == own and apart[ 1 ][ 0 ] == share and apart[ 2 ][ 0 ] == own, "own share own" )
 
 	var beside:PackedStringArray = PackedStringArray( [ share, folder ] )
 	var split:Array[PackedStringArray] = CaseSession.launch_batches( beside )
