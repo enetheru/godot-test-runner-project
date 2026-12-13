@@ -1,6 +1,7 @@
 extends EditorScript
 
 const CaseSession = preload("uid://blrcpfnrs606p")
+const RunHost = CaseSession.RunHost
 
 
 class Probe extends RefCounted:
@@ -21,7 +22,7 @@ func _run() -> void:
 	tree.root.set_meta( &"return_code_probe", probe )
 	var session := CaseSession.new()
 	probe.session = session
-	session.host = CaseSession.Host.EDITOR
+	session.host = RunHost.EDITOR
 	session.attach_tree( tree )
 	var body: TR_Case = session.instantiate( scr )
 	session.finished.connect( probe.on_finished )

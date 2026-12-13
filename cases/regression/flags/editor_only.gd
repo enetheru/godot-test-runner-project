@@ -3,6 +3,8 @@ extends TR_Case
 
 ## The body runs only in the editor.
 
+const RunHost = CaseSession.RunHost
+
 static func _features() -> int:
 	return Flags.EDITOR_ONLY
 
@@ -16,6 +18,6 @@ func _description() -> String:
 
 
 func _run_test() -> int:
-	session.check( session.host == session.Host.EDITOR, "host" )
+	session.check( session.host == RunHost.EDITOR, "host" )
 	session.check( session.hint, "hint" )
 	return session.runcode
