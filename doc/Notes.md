@@ -19,7 +19,7 @@ Open work. A finished item leaves this file.
 	- [ ] Session
 	- [ ] Strategy
 	- [ ] Case
-- [ ] Add an output folder to the options for the logs and traces
+- [x] Add an output folder to the options for the logs and traces
 - [ ] The results panel can be a reflection of the output folder, removing a result could delete the files
 - [ ] The inspector could list all prior results in collapsible sections so they can be shown
 - [ ] When running in batch mode, the individual tests are updated, but the test_tree remains in bulk pending, where it could update.
@@ -28,6 +28,8 @@ Open work. A finished item leaves this file.
 - [ ] configuring a play mode run flags in the options
 - [ ] the tracy files and the log files should match their format, and the test_ prefix can be removed
 ## 2026-12-22
-- [ ] The output folder should be configurable.
+- [x] The output folder should be configurable.
 - [ ] The output filenames should be configurable.
-- [ ] the dock host should be configurable
+- [ ] The dock host should be configurable to be either main screen, or dock. might be redundant in 4.8
+- [ ] hooks should have a subsection in the settings.
+- [ ] some settings should show up without advanced turned on.

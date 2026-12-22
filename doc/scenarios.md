@@ -124,7 +124,7 @@ The body creates a tween on an autoload property over half a second and returns 
 
 ### File and port
 
-The body starts a long-lived process that holds a file under `user://` and a port, and it does not store the pid. Cleanup returns. The next case fails to rewrite the file or to bind the port. On Windows the lock is the usual shape. `TracyCapture` is the same shape when the capture process is still alive after a failed end.
+The body starts a long-lived process that holds a file under `user://` and a port, and it does not store the pid. Cleanup returns. The next case fails to rewrite the file or to bind the port. On Windows the lock is the usual shape. A hook that leaves its process running is the same shape.
 
 ### Time scale and pause
 
