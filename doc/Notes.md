@@ -31,4 +31,3 @@ Open work. A finished item leaves this file.
 - [ ] The dock host should be configurable to be either main screen, or dock. might be redundant in 4.8
 - [ ] hooks should have a subsection in the settings.
 - [ ] some settings should show up without advanced turned on.
-- [ ] updating the interface happens as tests complete in only some cases, the buttons update, but the checkmarks in the test-tree dont.
