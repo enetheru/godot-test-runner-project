@@ -37,8 +37,8 @@ func _configure() -> void:
 	var opts:TR_Opts = TR_Opts.shared()
 	if opts == null:
 		return
-	_saved_dir = opts.output_dir
-	_saved_pattern = opts.result_pattern
+	_saved_dir = opts.output
+	_saved_pattern = opts.output_file_pattern
 	_saved = true
 
 
@@ -48,10 +48,10 @@ func _run_test() -> int:
 		session.check( false, "options are missing" )
 		return session.runcode
 
-	opts.output_dir = _PROBE_DIR
+	opts.output = _PROBE_DIR
 	_probe_root = TR_Opts.output_folder()
 
-	opts.result_pattern = "{dir}/{name}/{runner}/{time}"
+	opts.output_file_pattern = "{dir}/{name}/{runner}/{time}"
 	var folded:String = CaseSession.reserve_result( _SCRIPT, _RUNNER )
 	var folded_norm:String = folded.replace( "\\", "/" )
 	var root_norm:String = _probe_root.replace( "\\", "/" )
@@ -62,7 +62,7 @@ func _run_test() -> int:
 			"folded path keeps the script folders" )
 	_touch( folded )
 
-	opts.result_pattern = "{flat}_{runner}_{time}"
+	opts.output_file_pattern = "{flat}_{runner}_{time}"
 	var flat:String = CaseSession.reserve_result( _SCRIPT, _RUNNER )
 	var flat_name:String = flat.get_file()
 	var flat_dir:String = flat.get_base_dir().replace( "\\", "/" )
@@ -75,7 +75,7 @@ func _run_test() -> int:
 
 	_clash()
 
-	opts.result_pattern = "{dir}/../{name}"
+	opts.output_file_pattern = "{dir}/../{name}"
 	var refused:String = CaseSession.reserve_result( _SCRIPT, _RUNNER )
 	session.check( refused.is_empty(), "a pattern that climbs out is refused" )
 	return session.runcode
@@ -85,8 +85,8 @@ func _cleanup() -> int:
 	_wipe()
 	var opts:TR_Opts = TR_Opts.shared()
 	if opts != null and _saved:
-		opts.output_dir = _saved_dir
-		opts.result_pattern = _saved_pattern
+		opts.output = _saved_dir
+		opts.output_file_pattern = _saved_pattern
 	return OK
 
 
@@ -120,7 +120,7 @@ func _touch( path:String ) -> void:
 # The stamp is one second. Try until two reserves share that second.
 func _clash() -> void:
 	var opts:TR_Opts = TR_Opts.shared()
-	opts.result_pattern = "{name}_{time}"
+	opts.output_file_pattern = "{name}_{time}"
 	var saw:bool = false
 	for _attempt:int in 5:
 		var first:String = CaseSession.reserve_result( _SCRIPT, _RUNNER )

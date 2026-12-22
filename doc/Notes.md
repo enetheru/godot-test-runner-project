@@ -31,3 +31,5 @@ Open work. A finished item leaves this file.
 - [ ] The dock host should be configurable to be either main screen, or dock. might be redundant in 4.8
 - [ ] hooks should have a subsection in the settings.
 - [x] some settings should show up without advanced turned on.
+- [ ] design of tree/results/inspector is a little incoherant, duplicate information, unpredictable reactions to button presses, incomplete information.
+- [ ] the order of the tr-opts inspector is all over the place.

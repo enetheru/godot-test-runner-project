@@ -1,12 +1,12 @@
 @tool
 extends TR_Case
 
-## Setup builds a detached tree. The body adds that tree's root.
+## Setup builds detached nodes. The body adds each one to the scene root.
 
 # Scene callbacks. The call is the cost.
-const _Callbacks: GDScript = preload( "res://cases/scene_tree/gdscript/node_callbacks.gd" )
+const _Callbacks: GDScript = preload( "node_callbacks.gd" )
 
-# How many nodes setup builds, counting the root.
+# How many nodes setup builds.
 const _COUNT: int = 256
 
 
@@ -17,8 +17,8 @@ const _COUNT: int = 256
 # ██      ██   ██  ██████  ██      ███████ ██   ██    ██    ██ ███████ ███████ #
 func                        ________PROPERTIES_______              ()->void:pass
 
-# Detached root. Setup parents the other nodes onto it.
-var _root: Node
+# Detached nodes built in setup. The body parents each one.
+var _nodes: Array[Node] = []
 
 
 #      ██████  ██    ██ ███████ ██████  ██████  ██ ██████  ███████ ███████     #
@@ -28,7 +28,7 @@ var _root: Node
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
 
-## Setup builds a tree and the body parents its root.
+## Setup builds nodes and the body parents each one.
 static func _features() -> int:
 	return Flags.NEEDS_TREE
 
@@ -38,34 +38,35 @@ func _title() -> String:
 
 
 func _description() -> String:
-	return "Setup builds a detached tree. The body adds that tree's root."
+	return "Setup builds detached nodes. The body adds each one to the scene root."
 
 
 func _setup() -> Error:
-	_root = _Callbacks.new()
-	_root.name = "hierarchy"
-	for i: int in _COUNT - 1:
-		var child: Node = _Callbacks.new()
-		child.name = "child_%d" % i
-		_root.add_child( child )
+	for i: int in _COUNT:
+		var node: Node = _Callbacks.new()
+		node.name = "each_%d" % i
+		_nodes.append( node )
 
 	return OK
 
 
 func _run_test() -> int:
-	var scene_root: Node = session.scene_tree.root
-	scene_root.add_child( _root )
+	var root: Node = session.scene_tree.root
+	for node: Node in _nodes:
+		root.add_child( node )
 
-	session.TEST_TRUE( _root.is_inside_tree(), "root entered" )
-	session.TEST_EQ( scene_root, _root.get_parent(), "root parent" )
-	session.TEST_EQ( _COUNT - 1, _root.get_child_count(), "children stayed attached" )
-	session.TEST_TRUE( _root.get_child( 0 ).is_inside_tree(), "child entered with the root" )
+	session.TEST_EQ( _COUNT, _nodes.size(), "built count" )
+	session.TEST_TRUE( _nodes[ 0 ].is_inside_tree(), "first entered" )
+	session.TEST_EQ( root, _nodes[ 0 ].get_parent(), "first parent" )
+	session.TEST_TRUE( _nodes[ _COUNT - 1 ].is_inside_tree(), "last entered" )
+	session.TEST_EQ( root, _nodes[ _COUNT - 1 ].get_parent(), "last parent" )
 	return session.runcode
 
 
 func _cleanup() -> Error:
-	if is_instance_valid( _root ):
-		_root.free()
+	for node: Node in _nodes:
+		if is_instance_valid( node ):
+			node.free()
 
-	_root = null
+	_nodes.clear()
 	return OK
