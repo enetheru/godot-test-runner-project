@@ -11,6 +11,7 @@ Open work. A finished item leaves this file.
 ## 2026-12-12
 - [ ] parallel feature could be useful
 - [ ] we could load previous results
+	- this was wanted today after I reloaded the editor directly after a long test run.
 - [ ] test_tree filter could get multi-expression with column:filter like syntax
 ## 2026-12-13
 - [ ] The layer restructure is becoming more desirable
@@ -18,3 +19,15 @@ Open work. A finished item leaves this file.
 	- [ ] Session
 	- [ ] Strategy
 	- [ ] Case
+- [ ] Add an output folder to the options for the logs and traces
+- [ ] The results panel can be a reflection of the output folder, removing a result could delete the files
+- [ ] The inspector could list all prior results in collapsible sections so they can be shown
+- [ ] When running in batch mode, the individual tests are updated, but the test_tree remains in bulk pending, where it could update.
+- [ ] case/strategy inspector should use bbcode for description and make the title more prominent
+- [ ] manual export buttons for debug and release play modes
+- [ ] configuring a play mode run flags in the options
+- [ ] the tracy files and the log files should match their format, and the test_ prefix can be removed
+## 2026-12-22
+- [ ] The output folder should be configurable.
+- [ ] The output filenames should be configurable.
+- [ ] the dock host should be configurable
