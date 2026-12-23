@@ -16,11 +16,11 @@ func _description() -> String:
 
 
 func _run_test() -> int:
-	var folder:String = "res://cases/regression/batch"
+	var folder:String = "res://tests/regression/batch"
 	var share:String = folder.path_join( "share.gd" )
 	var own:String = folder.path_join( "own_process.gd" )
 	var window:String = folder.path_join( "window.gd" )
-	var child:String = "res://cases/regression/flags/strategy_child.gd"
+	var child:String = "res://tests/regression/flags/strategy_child.gd"
 
 	session.check( CaseSession.owns_process( own ), "own flag" )
 	session.check( not CaseSession.owns_process( share ), "share flag" )
@@ -66,7 +66,7 @@ func _run_test() -> int:
 	var split:Array[PackedStringArray] = CaseSession.launch_batches( beside )
 	var shown:PackedStringArray = PackedStringArray()
 	for group:PackedStringArray in split:
-		shown.append( "[%s]" % ", ".join( group ) )
+		var _added:bool = shown.append( "[%s]" % ", ".join( group ) )
 	session.check( split.size() == 2, "folder opens a window groups=%d %s" % [
 		split.size(),
 		" ".join( shown ),

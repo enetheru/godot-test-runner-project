@@ -4,6 +4,8 @@ extends TR_Case
 ## The shown list keeps the latest file for each launch, and a saved run still has its children.
 
 const Service = preload( "uid://dmaf85hvsuhon" )
+const PlayVariant = preload("uid://cyi5moua4b0el")
+
 const _SHOWN:String = "user://test_runner_shown_probe.json"
 const _PROBE_DIR:String = "user://test_runner_shown_probe"
 const _PATH_A:String = "res://tests/regression/shown_a.gd"
@@ -49,17 +51,20 @@ func _run_test() -> int:
 		return session.runcode
 
 	_probe_root = root
-	var first:String = _write_run( root.path_join( "one.json" ), _PATH_A, CaseSession.Launch.EDITORSCRIPT, "one" )
-	var second:String = _write_run( root.path_join( "two.json" ), _PATH_A, CaseSession.Launch.HEADLESS, "two" )
-	var third:String = _write_run( root.path_join( "three.json" ), _PATH_A, CaseSession.Launch.EDITORSCRIPT, "three" )
-	var fourth:String = _write_run( root.path_join( "four.json" ), _PATH_B, CaseSession.Launch.PLAY_EDITOR, "four" )
+	var editor_id:int = CaseSession.launch_id_for_host( PlayVariant.Host.EDITOR )
+	var script_id:int = CaseSession.launch_id_for_host( PlayVariant.Host.SCRIPT )
+	var play_id:int = CaseSession.launch_id_for_host( PlayVariant.Host.PLAY )
+	var first:String = _write_run( root.path_join( "one.json" ), _PATH_A, editor_id, "one" )
+	var second:String = _write_run( root.path_join( "two.json" ), _PATH_A, script_id, "two" )
+	var third:String = _write_run( root.path_join( "three.json" ), _PATH_A, editor_id, "three" )
+	var fourth:String = _write_run( root.path_join( "four.json" ), _PATH_B, play_id, "four" )
 	if first == "" or second == "" or third == "" or fourth == "":
 		return session.runcode
 
-	Service.remember_shown( _PATH_A, CaseSession.Launch.EDITORSCRIPT, first, _SHOWN )
-	Service.remember_shown( _PATH_A, CaseSession.Launch.HEADLESS, second, _SHOWN )
-	Service.remember_shown( _PATH_A, CaseSession.Launch.EDITORSCRIPT, third, _SHOWN )
-	Service.remember_shown( _PATH_B, CaseSession.Launch.PLAY_EDITOR, fourth, _SHOWN )
+	Service.remember_shown( _PATH_A, editor_id, first, _SHOWN )
+	Service.remember_shown( _PATH_A, script_id, second, _SHOWN )
+	Service.remember_shown( _PATH_A, editor_id, third, _SHOWN )
+	Service.remember_shown( _PATH_B, play_id, fourth, _SHOWN )
 
 	var runs:Array = Service.shown_runs( _SHOWN )
 	session.check( runs.size() == 3, "latest launch of each case" )
@@ -81,7 +86,7 @@ func _run_test() -> int:
 
 	Service.clear_shown( _SHOWN )
 	session.check( Service.shown_runs( _SHOWN ).is_empty(), "clear leaves nothing" )
-	Service.remember_shown( _PATH_A, CaseSession.Launch.EDITORSCRIPT, root.path_join( "missing.json" ), _SHOWN )
+	Service.remember_shown( _PATH_A, editor_id, root.path_join( "missing.json" ), _SHOWN )
 	session.check( Service.shown_runs( _SHOWN ).is_empty(), "a missing file is skipped" )
 	return session.runcode
 
@@ -130,7 +135,7 @@ func _check_latest( editorscript:Dictionary, headless:Dictionary, other:Dictiona
 	elif headless_id is float:
 		var headless_number:float = headless_id
 		headless_launch = int( headless_number )
-	session.check( headless_launch == CaseSession.Launch.HEADLESS, "headless launch" )
+	session.check( headless_launch == CaseSession.launch_id_for_host( PlayVariant.Host.SCRIPT ), "headless launch" )
 	session.check( str( other.get( &"path", "" ) ) == _PATH_B, "second case" )
 
 
@@ -140,7 +145,7 @@ func _write_run( file_path:String, script_path:String, launch:int, token:String 
 	row.path = script_path
 	row.status = CaseSession.Status.PASS
 	row.runcode = OK
-	row.launch = launch as CaseSession.Launch
+	row.launch = launch
 	row.phase = CaseSession.Phase.RUN
 	row.output.append( TR_Result.mark( token ) )
 	row.phases.append( {
