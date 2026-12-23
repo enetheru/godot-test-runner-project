@@ -10,7 +10,7 @@ extends TR_Case
 #      ██████    ████   ███████ ██   ██ ██   ██ ██ ██████  ███████ ███████     #
 func                        ________OVERRIDES________              ()->void:pass
 
-const _HookRequire = preload( "res://addons/enetheru.test-runner/runner/hook_require.gd" )
+const _HookCatalog = preload( "res://addons/enetheru.test-runner/runner/hook_catalog.gd" )
 
 const _ABSENT_DIR:String = "res://addons/enetheru.test-runner/hooks/RequireAbsent"
 const _ABSENT_SCRIPT:String = "res://addons/enetheru.test-runner/hooks/RequireAbsent/stay_out.gd"
@@ -27,9 +27,9 @@ func _description() -> String:
 
 
 func _run_test() -> int:
-	TR_Opts.scan_hooks()
-	var declined:Dictionary = _HookRequire.declined()
-	var paths:PackedStringArray = TR_Opts.hook_paths()
+	_HookCatalog.scan()
+	var declined:Dictionary = _HookCatalog.declined()
+	var paths:PackedStringArray = _HookCatalog.paths()
 
 	session.TEST_EQ( &"TROptsRequireAbsent", declined.get( _ABSENT_DIR, &"" ), "absent class" )
 	session.TEST_FALSE( paths.has( _ABSENT_SCRIPT ), "absent script was not loaded" )
